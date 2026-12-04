@@ -12,6 +12,7 @@ OUTPUT_DIR = "output"
 # program's own stay the person's.
 LOGS_ENV = "AUDION_LOGS"
 REPORT_ENV = "AUDION_REPORT"
+WORKSPACE_ENV = "AUDION_WORKSPACE"
 
 
 def _named_or(name: str, fallback: Path) -> Path:
@@ -51,7 +52,7 @@ def get_project_paths(root: Path | None = None) -> ProjectPaths:
         output=project_root / OUTPUT_DIR,
         logs=_named_or(LOGS_ENV, project_root / "logs"),
         report=_named_or(REPORT_ENV, project_root / "report"),
-        workspace=project_root / "workspace",
+        workspace=_named_or(WORKSPACE_ENV, project_root / "workspace"),
         config=project_root / "config",
         system_core=project_root / "system_core",
     )

@@ -1,0 +1,835 @@
+<div id="audion-media-tools-tree">
+  <style>
+    #audion-media-tools-tree {
+      color-scheme: light dark;
+      --mt-bg: light-dark(#f3f5f8, #12161e);
+      --mt-panel: light-dark(#fff, #191f29);
+      --mt-raised: light-dark(#f0f3f8, #222b39);
+      --mt-field: light-dark(#fff, #161c26);
+      --mt-line: light-dark(#dbe2eb, #343f50);
+      --mt-control: light-dark(#78869a, #74839a);
+      --mt-ink: light-dark(#162232, #edf2f9);
+      --mt-muted: light-dark(#4e5d70, #adb9ca);
+      --mt-accent: light-dark(#245eaa, #92c9ff);
+      --mt-on-accent: light-dark(#fff, #0f2337);
+      --mt-selected: light-dark(#e7f0ff, #253c55);
+      --mt-quick: light-dark(#82530a, #f8cb79);
+      --mt-error: light-dark(#9e3525, #ffad89);
+      color: var(--mt-ink);
+      font: 14px/1.45 Inter, system-ui, "Segoe UI", sans-serif;
+    }
+    #audion-media-tools-tree * { box-sizing: border-box; }
+    #audion-media-tools-tree :is(h2,h3,p,ul,ol,fieldset) { margin: 0; }
+    #audion-media-tools-tree :is(input,button,select,textarea) { font: inherit; color: inherit; }
+    #audion-media-tools-tree :is(button,summary) { cursor: var(--cursor-interaction, default); }
+    #audion-media-tools-tree :is(button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; }
+    #audion-media-tools-tree [hidden] { display: none !important; }
+    #audion-media-tools-tree .mt-shell { border: 1px solid var(--mt-line); border-radius: 15px; overflow: hidden; background: var(--mt-bg); }
+    #audion-media-tools-tree .mt-header { padding: 16px 18px 14px; background: var(--mt-panel); border-bottom: 1px solid var(--mt-line); }
+    #audion-media-tools-tree .mt-brand, #audion-media-tools-tree .mt-caption { color: var(--mt-muted); font-size: 12px; font-weight: 600; }
+    #audion-media-tools-tree h2 { font-size: 21px; line-height: 1.25; margin: 3px 0 11px; letter-spacing: -.025em; }
+    #audion-media-tools-tree h3 { font-size: 15px; }
+    #audion-media-tools-tree .mt-routes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px 12px; }
+    #audion-media-tools-tree .mt-route, #audion-media-tools-tree .mt-file { display: flex; align-items: stretch; gap: 5px; min-width: 0; }
+    #audion-media-tools-tree .mt-route-label, #audion-media-tools-tree .mt-field { display: grid; gap: 4px; min-width: 0; }
+    #audion-media-tools-tree :is(input:not([type=checkbox]),select,textarea) {
+      width: 100%; min-width: 0; padding: 5px 8px; min-height: 33px; border: 1px solid var(--mt-control);
+      border-radius: 8px; background: var(--mt-field);
+    }
+    #audion-media-tools-tree input::placeholder { color: var(--mt-muted); opacity: 1; }
+    #audion-media-tools-tree .mt-route button, #audion-media-tools-tree .mt-icon-button {
+      display: grid; place-items: center; flex: 0 0 auto; min-width: 33px; min-height: 33px;
+      padding: 0; border: 1px solid var(--mt-control); border-radius: 8px; background: var(--mt-field); color: var(--mt-muted);
+    }
+    #audion-media-tools-tree .mt-body { display: grid; grid-template-columns: minmax(190px,.87fr) minmax(0,1.8fr); }
+    #audion-media-tools-tree .mt-tree { min-width: 0; padding: 13px 10px; border-inline-end: 1px solid var(--mt-line); background: var(--mt-panel); }
+    #audion-media-tools-tree .mt-filter { display: grid; gap: 4px; padding: 0 4px 8px; }
+    #audion-media-tools-tree :is(ul,ol) { list-style: none; padding: 0; }
+    #audion-media-tools-tree .mt-branch { border-inline-start: 1px solid var(--mt-line); padding-inline-start: 6px; margin-inline-start: 13px; }
+    #audion-media-tools-tree :is(.mt-section,.mt-action,.mt-step) {
+      display: flex; align-items: center; gap: 7px; width: 100%; min-height: 35px; text-align: start;
+      padding: 6px 7px; border: 1px solid transparent; border-radius: 8px; background: transparent;
+    }
+    #audion-media-tools-tree .mt-section { font-weight: 600; }
+    #audion-media-tools-tree .mt-action { font-size: 13px; }
+    #audion-media-tools-tree .mt-name { min-width: 0; overflow-wrap: anywhere; }
+    #audion-media-tools-tree .mt-icon { display: inline-flex; flex: 0 0 16px; width: 16px; justify-content: center; align-items: center; color: var(--mt-muted); }
+    #audion-media-tools-tree .mt-icon svg { width: 16px; height: 16px; }
+    #audion-media-tools-tree .mt-tail { margin-inline-start: auto; }
+    #audion-media-tools-tree .mt-bolt { color: var(--mt-quick); }
+    #audion-media-tools-tree :is(.mt-section,.mt-action,.mt-step,.mt-ghost,.mt-icon-button,.mt-route button):hover { background: var(--mt-raised); }
+    #audion-media-tools-tree :is(.mt-action[aria-pressed=true],.mt-choice[aria-pressed=true],.mt-step[aria-current=step]) {
+      color: var(--mt-accent); background: var(--mt-selected); border-color: color-mix(in srgb,var(--mt-accent) 55%,var(--mt-line));
+    }
+    #audion-media-tools-tree .mt-flow { min-width: 0; display: grid; gap: 9px; align-content: start; padding: 14px 15px 16px; }
+    #audion-media-tools-tree .mt-empty, #audion-media-tools-tree .mt-editor {
+      display: grid; gap: 9px; min-width: 0; padding: 11px 12px;
+      background: var(--mt-raised); border: 1px solid var(--mt-line); border-radius: 11px;
+    }
+    #audion-media-tools-tree .mt-hint, #audion-media-tools-tree .mt-detail { color: var(--mt-muted); font-size: 12px; overflow-wrap: anywhere; }
+    #audion-media-tools-tree .mt-steps { display: grid; gap: 5px; }
+    #audion-media-tools-tree .mt-steps li { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 5px; }
+    #audion-media-tools-tree .mt-step { background: var(--mt-panel); border-color: var(--mt-line); }
+    #audion-media-tools-tree .mt-copy { display: grid; gap: 1px; min-width: 0; }
+    #audion-media-tools-tree .mt-step-label { font-weight: 600; }
+    #audion-media-tools-tree .mt-step-number { flex: 0 0 auto; color: var(--mt-muted); font-variant-numeric: tabular-nums; }
+    #audion-media-tools-tree :is(.mt-grip,.mt-remove) { border-color: transparent; background: transparent; }
+    #audion-media-tools-tree .mt-grip { align-self: stretch; cursor: grab; touch-action: none; user-select: none; }
+    #audion-media-tools-tree .mt-grip:disabled { cursor: default; opacity: .65; }
+    #audion-media-tools-tree [data-dragging] .mt-grip { cursor: grabbing; color: var(--mt-accent); }
+    #audion-media-tools-tree [data-drop]::after { content: ""; position: absolute; inset-inline: 0; height: 2px; background: var(--mt-accent); pointer-events: none; }
+    #audion-media-tools-tree [data-drop=before]::after { inset-block-start: -3px; }
+    #audion-media-tools-tree [data-drop=after]::after { inset-block-end: -3px; }
+    #audion-media-tools-tree :is(.mt-options,.mt-buttons,.mt-editor-footer,.mt-submit) { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    #audion-media-tools-tree .mt-editor-footer { justify-content: space-between; }
+    #audion-media-tools-tree .mt-submit { justify-content: end; }
+    #audion-media-tools-tree :is(.mt-choice,.mt-primary,.mt-ghost) { min-height: 33px; padding: 5px 8px; border-radius: 8px; font-size: 13px; }
+    #audion-media-tools-tree .mt-choice { border: 1px solid var(--mt-control); background: var(--mt-field); }
+    #audion-media-tools-tree .mt-choice:hover { background: var(--mt-selected); }
+    #audion-media-tools-tree .mt-choice:disabled { opacity: .55; }
+    #audion-media-tools-tree .mt-primary { border: 1px solid var(--mt-accent); background: var(--mt-accent); color: var(--mt-on-accent); font-weight: 650; }
+    #audion-media-tools-tree .mt-primary:hover { opacity: .86; }
+    #audion-media-tools-tree .mt-primary:disabled { opacity: .65; }
+    #audion-media-tools-tree .mt-ghost { border: 1px solid transparent; background: transparent; color: var(--mt-accent); text-align: start; }
+    #audion-media-tools-tree .mt-fields { display: grid; gap: 8px; }
+    #audion-media-tools-tree fieldset.mt-field { border: 0; padding: 0; }
+    #audion-media-tools-tree .mt-legend { display: block; padding: 0; font-size: 13px; color: var(--mt-muted); }
+    #audion-media-tools-tree .mt-tick { display: inline-flex; gap: 5px; align-items: center; min-height: 31px; }
+    #audion-media-tools-tree .mt-tick input { margin: 0 1px 0 0; accent-color: var(--mt-accent); }
+    #audion-media-tools-tree .mt-time-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; align-items: end; }
+    #audion-media-tools-tree .mt-time-row:has(button) { grid-template-columns: repeat(2,minmax(0,1fr)) auto; }
+    #audion-media-tools-tree .mt-time-row.mt-point { grid-template-columns: minmax(0,1fr) auto; }
+    #audion-media-tools-tree .mt-error { color: var(--mt-error); font-size: 13px; overflow-wrap: anywhere; }
+    #audion-media-tools-tree details > summary { color: var(--mt-muted); font-size: 13px; padding: 5px 0; }
+    #audion-media-tools-tree .mt-transfer { min-height: 100px; resize: vertical; }
+    #audion-media-tools-tree .mt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 555px) {
+      #audion-media-tools-tree .mt-body, #audion-media-tools-tree .mt-routes { grid-template-columns: minmax(0,1fr); }
+      #audion-media-tools-tree .mt-tree { border-inline-end: 0; border-bottom: 1px solid var(--mt-line); }
+      #audion-media-tools-tree .mt-shell[data-editing] .mt-tree { display: none; }
+      #audion-media-tools-tree :is(.mt-flow,.mt-header) { padding-inline: 12px; }
+    }
+    @media (pointer: coarse) {
+      #audion-media-tools-tree :is(button,input:not([type=checkbox]),select,.mt-tick) { min-height: 44px; }
+      #audion-media-tools-tree :is(.mt-icon-button,.mt-route button) { min-width: 44px; }
+      #audion-media-tools-tree :is(input:not([type=checkbox]),select,textarea) { font-size: 16px; }
+    }
+  </style>
+  <div class="mt-shell">
+    <header class="mt-header">
+      <p class="mt-brand">Audion Media Tools</p>
+      <h2 data-text="heading"></h2>
+      <div class="mt-routes">
+        <div class="mt-route-label">
+          <label class="mt-caption" for="mt-source" data-text="source"></label>
+          <div class="mt-route">
+            <input id="mt-source" data-route="source" spellcheck="false">
+            <button type="button" class="cursor-interaction" data-pick="source-file"></button>
+            <button type="button" class="cursor-interaction" data-pick="source-folder"></button>
+          </div>
+        </div>
+        <div class="mt-route-label">
+          <label class="mt-caption" for="mt-target" data-text="target"></label>
+          <div class="mt-route">
+            <input id="mt-target" data-route="target" spellcheck="false">
+            <button type="button" class="cursor-interaction" data-pick="target-folder"></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="mt-body">
+      <nav class="mt-tree">
+        <div class="mt-filter">
+          <label class="mt-caption" for="mt-source-type" data-text="sourceType"></label>
+          <select id="mt-source-type"></select>
+        </div>
+        <ul class="mt-sections"></ul>
+      </nav>
+      <section class="mt-flow">
+        <p class="mt-caption" data-text="chain"></p>
+        <ol class="mt-steps"></ol>
+        <div class="mt-content"></div>
+        <div class="mt-submit" hidden><button type="button" class="mt-primary cursor-interaction" data-send data-text="send"></button></div>
+        <p class="mt-error mt-handoff-error" role="alert" hidden></p>
+        <textarea readonly class="mt-transfer" hidden></textarea>
+        <p class="mt-sr mt-status" role="status"></p>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" class="mt-data">__ACTION_TREE_DATA__</script>
+  <script>
+    (() => {
+      "use strict";
+      const root = document.getElementById("audion-media-tools-tree");
+      if (!root || root.dataset.ready) return;
+      root.dataset.ready = "true";
+      const {catalog, state: initial, language} = JSON.parse(root.querySelector(".mt-data").textContent);
+      const schema = "audion-media-tools-chain/v1";
+      const ru = language === "ru";
+      const terms = {
+        heading: ["What should we do with the files?", "Что сделать с файлами?"],
+        source: ["Input file or folder", "Входной файл или папка"],
+        target: ["Output folder", "Выходная папка"],
+        sourceType: ["What are we processing?", "Что обрабатываем"],
+        all: ["Full catalog", "Весь каталог"], video: ["Video", "Видео"], audio: ["Audio", "Аудио"], link: ["Link", "Ссылка"],
+        chain: ["Processing chain", "Цепочка обработки"],
+        empty: ["Choose an action", "Выбери действие в дереве"],
+        emptyHint: ["Add steps in the order you want to run them. Each step receives the previous result.", "Добавляй шаги в нужном порядке. Каждый шаг получает результат предыдущего."],
+        exampleSplit: ["Split and extract audio", "Нарезка + аудио"],
+        exampleLut: ["LUT → MP4 4:2:2", "LUT → MP4 4:2:2"],
+        back: ["← Back to the tree", "← К дереву"], accept: ["Accept", "Принять"],
+        send: ["Run the chain", "Запустить цепочку"], advanced: ["More settings", "Дополнительные настройки"],
+        remove: ["Remove step", "Убрать шаг"], grip: ["Move step with ↑ or ↓, or drag", "Переместить шаг стрелками ↑ или ↓ либо перетащить"],
+        moved: ["New step position", "Новая позиция шага"], configure: ["Configure this step", "Нужно настроить шаг"],
+        "source-file": ["Choose an input file", "Выбрать входной файл"],
+        "source-folder": ["Choose the input folder", "Выбрать входную папку"],
+        "target-folder": ["Choose the output folder", "Выбрать выходную папку"],
+        "lut-file": ["Choose a LUT file", "Выбрать файл LUT"],
+        defaultSource: ["Project input folder", "Папка input программы"],
+        defaultTarget: ["Project output folder", "Папка output программы"],
+        videoCutHint: ["Video is copied at keyframe boundaries. The report shows the actual cut points.", "Видео режется по ключевым кадрам. Фактические точки реза будут в отчёте."],
+        audioCutHint: ["Choose how to cut compressed audio in the settings below.", "Для сжатого аудио можно выбрать режим реза ниже."],
+        start: ["Start", "Начало"], end: ["End", "Конец"], range: ["Add a range", "Добавить диапазон"],
+        fromStart: ["From the start", "От начала файла"], toEnd: ["To the end", "До конца файла"],
+        timeFormat: ["Timecode or seconds. Example 01:28.400", "Тайм-код или секунды. Пример 01:28,400"],
+        point: ["Cut point", "Точка разреза"], addPoint: ["Add a cut point", "Добавить точку"],
+        interval: ["Part length", "Длительность части"], intervalHint: ["Minutes or HH:MM:SS. The last part contains the remainder.", "Минуты или ЧЧ:ММ:СС. Остаток попадёт в последнюю часть."],
+        invalidInterval: ["Enter a positive duration in minutes or HH:MM:SS.", "Укажи положительную длительность в минутах или ЧЧ:ММ:СС."],
+        invalidPoints: ["Enter positive cut points in ascending order.", "Укажи положительные точки разреза по возрастанию."],
+        invalidRange: ["Enter timecodes for each range. The end must be after the start.", "Укажи тайм-коды для каждого диапазона. Конец должен быть позже начала."],
+        lutRequired: ["Choose a LUT file.", "Выбери файл LUT."], linkRequired: ["Enter a link or the path to a list of links.", "Вставь ссылку или путь к списку ссылок."],
+        transfer: ["Request for the agent", "Запрос для агента"],
+        transferError: ["The handoff failed. Copy the request into the chat.", "Передача сорвалась. Скопируй запрос в чат."],
+        chooseLut: ["Path to .cube, .3dl or .lut", "Путь к .cube, .3dl или .lut"],
+        minute: ["min", "мин"], ranges: ["Ranges", "Диапазонов"], points: ["Cut points", "Точек разреза"],
+      };
+      const tr = key => terms[key][Number(ru)];
+      const html = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[char]);
+      const icon = (name, cls = "") => '<span class="mt-icon ' + cls + '"><i aria-hidden="true" data-lucide="' + html(name) + '"></i></span>';
+      const icons = () => globalThis.lucide?.createIcons?.({attrs: {width: 16, height: 16}});
+      const pickIcons = {"source-file": "file-up", "source-folder": "folder-input", "target-folder": "folder-output", "lut-file": "file-up"};
+      const fieldLabel = field => field[ru ? "label_ru" : "label"] || field.label || field.id;
+      const sections = catalog.sections;
+      const actions = new Map(sections.flatMap(section => section.actions.map(action => [action.id, action])));
+      const sourceTypes = ["all", "video", "audio", "link"];
+      const primary = {
+        audio_run: ["audio_format","audio_stream_mode","audio_stream_index","audio_language","audio_copy_container"],
+        remux_run: ["remux_target_format","remux_audio_target_format","remux_orientation"],
+        trim_run: ["trim_split_mode","trim_split_duration","trim_rows","trim_exact","trim_audio_format"],
+        grading_run: ["lut_file","grading_profile","target_codecs","output_container","pix_fmt"],
+        fps_run: ["fps_target","fps_output_profile"],
+        raw_develop_run: ["raw_target","raw_encoder"],
+        youtube_run: ["youtube_url","youtube_source_mode","youtube_resolution","youtube_video_codec","youtube_audio_format","batch_file"],
+        youtube_formats: ["youtube_url"],
+      };
+
+      function restored(saved) {
+        const raw = saved?.schema === schema ? saved : {};
+        const seen = new Set();
+        const steps = [];
+        for (const row of Array.isArray(raw.steps) ? raw.steps : []) {
+          if (!row || !actions.has(row.action)) continue;
+          let key = /^s\d+$/.test(row.key) ? row.key : "s" + (steps.length + 1);
+          while (seen.has(key)) key = "s" + (Number(key.slice(1)) + 1);
+          seen.add(key);
+          const parameters = row.parameters && typeof row.parameters === "object" && !Array.isArray(row.parameters)
+            ? {...row.parameters} : {};
+          steps.push({key, action: row.action, parameters});
+        }
+        return {
+          schema, source: typeof raw.source === "string" ? raw.source : "", target: typeof raw.target === "string" ? raw.target : "",
+          sourceType: sourceTypes.includes(raw.sourceType) ? raw.sourceType : "all", steps,
+          expanded: Array.isArray(raw.expanded) ? raw.expanded.filter(id => sections.some(s => s.id === id)) : ["cut"],
+          active: seen.has(raw.active) ? raw.active : null, advanced: Boolean(raw.advanced), revision: Number(raw.revision || 0),
+        };
+      }
+
+      let state = restored(initial);
+      let saveTimer;
+      let error = "";
+      let drag = null;
+      let edited = false;
+      let submitting = false;
+      const shell = root.querySelector(".mt-shell");
+      const list = root.querySelector(".mt-sections");
+      const timeline = root.querySelector(".mt-steps");
+      const content = root.querySelector(".mt-content");
+      const status = root.querySelector(".mt-status");
+      const transfer = root.querySelector(".mt-transfer");
+      const handoffError = root.querySelector(".mt-handoff-error");
+      const submit = root.querySelector(".mt-submit");
+      const filter = root.querySelector("#mt-source-type");
+      const pathInput = route => root.querySelector('[data-route="' + route + '"]');
+      const fieldId = id => "mt-parameter-" + id;
+      const activeStep = () => state.steps.find(step => step.key === state.active);
+      const fieldSet = action => catalog.operations[action.operation].fields;
+
+      function save() {
+        edited = true;
+        state.revision++;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          if (typeof window.openai?.setWidgetState !== "function") return;
+          const size = new TextEncoder().encode(JSON.stringify(state)).length;
+          if (size < 15500) Promise.resolve(window.openai.setWidgetState({privateContent: state})).catch(() => {});
+        }, 180);
+      }
+      function syncPaths() {
+        pathInput("source").value = state.source;
+        pathInput("target").value = state.target;
+        filter.value = state.sourceType;
+      }
+      function useSaved(saved) {
+        if (edited || saved?.schema !== schema || Number(saved.revision || 0) < Number(initial.revision || 0)) return;
+        state = restored(saved);
+        syncPaths();
+        draw();
+      }
+      function newStep(action) {
+        const nextKey = Math.max(0, ...state.steps.map(step => Number(step.key.slice(1)))) + 1;
+        return {key: "s" + nextKey, action, parameters: {}};
+      }
+
+      function matches(actual, expected) {
+        if (expected && typeof expected === "object" && !Array.isArray(expected)) {
+          if ("not" in expected) return !matches(actual, expected.not);
+          if ("neq" in expected) return !matches(actual, expected.neq);
+          if ("in" in expected) return matches(actual, expected.in);
+          if ("exists" in expected) return Boolean(actual?.length ?? actual) === Boolean(expected.exists);
+        }
+        if (Array.isArray(expected)) return expected.some(item => matches(actual, item));
+        if (Array.isArray(actual)) return actual.some(item => matches(item, expected));
+        if (typeof expected === "boolean") return Boolean(actual) === expected;
+        return String(actual ?? "").trim().toLowerCase() === String(expected ?? "").trim().toLowerCase();
+      }
+      function holds(condition, values) {
+        if (Array.isArray(condition)) return condition.every(item => holds(item, values));
+        if ("all" in condition) return condition.all.every(item => holds(item, values));
+        if ("any" in condition) return condition.any.some(item => holds(item, values));
+        if ("not" in condition) return !holds(condition.not, values);
+        return Object.entries(condition).every(([id, value]) => matches(values[id], value));
+      }
+      const visible = (field, values) => (!field.visible_if || holds(field.visible_if, values))
+        && (!field.hidden_if || !holds(field.hidden_if, values));
+      const unavailable = (field, values) => (field.disabled_if && holds(field.disabled_if, values))
+        || (field.enabled_if && !holds(field.enabled_if, values));
+      function inputKind(step) {
+        const extension = state.source.trim().replace(/"$/, "").split(".").pop().toLowerCase();
+        let kind = state.sourceType === "audio" || catalog.audioExtensions.includes(extension) ? "audio" : "video";
+        for (const previous of state.steps) {
+          if (previous.key === step.key) break;
+          kind = actions.get(previous.action).outputKind || kind;
+        }
+        return kind;
+      }
+      function effective(step) {
+        const action = actions.get(step.action);
+        const fields = fieldSet(action);
+        const values = Object.fromEntries(fields.map(field => [field.id, field.default]));
+        for (const field of fields.filter(field => field.presets?.length)) {
+          const chosen = step.parameters[field.id] ?? field.default;
+          const preset = field.presets.find(item => item.id === chosen) || field.presets[0];
+          Object.assign(values, preset.values, {[field.id]: preset.id});
+        }
+        return {...values, ...action.defaults, ...step.parameters, ...action.fixed, trim_media_kind: inputKind(step)};
+      }
+      function orderedFields(action, values) {
+        const fields = fieldSet(action).filter(field => !(field.id in action.fixed) && visible(field, values));
+        let keys = primary[action.operation] || fields.filter(field => field.presets || field.id === "target_codecs" || field.id === "output_container").map(field => field.id);
+        if (action.operation === "youtube_run") {
+          const quality = values.youtube_profile;
+          keys = keys.filter(id => !((id === "youtube_video_codec" || id === "youtube_resolution") && quality !== "video_custom")
+            && !(id === "youtube_audio_format" && quality !== "audio_custom"));
+        }
+        const main = keys.map(key => fields.find(field => field.id === key)).filter(Boolean);
+        return [main, fields.filter(field => !main.includes(field))];
+      }
+
+      function readTime(raw) {
+        const parts = String(raw ?? "").trim().replaceAll(" ", "").split(":");
+        if (parts.length > 3 || !parts.every(part => /^\d+(?:[.,]\d+)?$/.test(part))) return NaN;
+        return parts.reduce((total, part) => 60 * total + Number(part.replace(",", ".")), 0);
+      }
+      function trimError(step, values) {
+        const params = step.parameters;
+        if (values.trim_action === "split") {
+          if (values.trim_split_mode === "duration") {
+            const duration = String(params.trim_split_duration || "").trim();
+            const allowed = /^\d+(?:[.,]\d+)?$|^\d+:[0-5]\d:[0-5]\d(?:[.,]\d{1,3}|:\d{3})?$/.test(duration);
+            const seconds = readTime(duration.replace(/^(\d+:\d+:\d+):(\d+)$/, "$1.$2"));
+            return allowed && Number.isFinite(seconds) && seconds > 0 ? "" : tr("invalidInterval");
+          }
+          const points = params.trim_points || [];
+          const times = points.map(readTime);
+          return times.length && times.every((time, index) => Number.isFinite(time) && time > (times[index - 1] || 0)) ? "" : tr("invalidPoints");
+        }
+        const rows = [{start: params.trim_start, end: params.trim_end}, ...(params.trim_rows || [])];
+        const valid = rows.every(({start, end}) => {
+          const left = start ? readTime(start) : 0;
+          const right = end ? readTime(end) : Infinity;
+          return (start || end) && (values.trim_action !== "cut" || (start && end)) && left < right;
+        });
+        return valid ? "" : tr("invalidRange");
+      }
+      function validation(step) {
+        const action = actions.get(step.action);
+        const values = effective(step);
+        if (action.operation === "trim_run") return trimError(step, values);
+        if (action.operation === "grading_run" && !String(values.lut_file || "").trim()) return tr("lutRequired");
+        if (action.accepts.includes("link") && !(String(step.parameters.youtube_url || "").trim() || String(step.parameters.batch_file || "").trim())) return tr("linkRequired");
+        const required = fieldSet(action).find(field => field.min_selected && (values[field.id]?.length || 0) < field.min_selected);
+        return required ? fieldLabel(required) + (ru ? " — выбери вариант" : " — choose an option") : "";
+      }
+
+      function drawTree() {
+        const selected = new Set(state.steps.map(step => step.action));
+        list.innerHTML = sections.map(section => {
+          const available = section.actions.filter(action => state.sourceType === "all" || action.accepts.includes(state.sourceType));
+          if (!available.length) return "";
+          const open = state.expanded.includes(section.id);
+          return '<li><button type="button" class="mt-section cursor-interaction" data-section="' + html(section.id)
+            + '" aria-expanded="' + open + '" aria-controls="mt-branch-' + html(section.id) + '">' + icon(section.icon)
+            + '<span class="mt-name">' + html(section.label) + '</span>' + icon(open ? "chevron-down" : "chevron-right", "mt-tail")
+            + '</button><ul class="mt-branch" id="mt-branch-' + html(section.id) + '"' + (open ? "" : " hidden") + '>'
+            + available.map(action => {
+              const pressed = selected.has(action.id);
+              return '<li><button type="button" class="mt-action cursor-interaction" data-action="' + html(action.id)
+                + '" aria-pressed="' + pressed + '">' + (action.quick ? icon("zap", "mt-bolt") : "")
+                + '<span class="mt-name">' + html(action.label) + '</span><span class="mt-icon mt-tail" aria-hidden="true">'
+                + (pressed ? "✓" : "+") + '</span></button></li>';
+            }).join("") + '</ul></li>';
+        }).join("");
+      }
+      function choiceLabel(action, id, value) {
+        const field = fieldSet(action).find(item => item.id === id);
+        const option = field?.options?.find(item => item.value === value);
+        return option ? fieldLabel(option) : value || "";
+      }
+      function stepDetail(step, action) {
+        const p = step.parameters;
+        const v = effective(step);
+        if (validation(step)) return tr("configure");
+        if (action.operation === "trim_run" && v.trim_action === "split") {
+          if (v.trim_split_mode !== "duration") return tr("points") + " · " + p.trim_points.length;
+          return p.trim_split_duration + (String(p.trim_split_duration).includes(":") ? "" : " " + tr("minute"));
+        }
+        if (action.operation === "trim_run") {
+          if (p.trim_rows?.length) return tr("ranges") + " · " + (p.trim_rows.length + 1);
+          return (p.trim_start || tr("fromStart")) + " → " + (p.trim_end || tr("toEnd"));
+        }
+        if (action.operation === "audio_run") return [choiceLabel(action, "audio_format", v.audio_format), choiceLabel(action, "audio_stream_mode", v.audio_stream_mode)].filter(Boolean).join(" · ");
+        if (action.operation === "grading_run") {
+          return [String(v.lut_file).split(/[\\/]/).pop(), String(v.output_container || "").toUpperCase(),
+            v.target_codecs?.map(codec => choiceLabel(action, "target_codecs", codec)).join(", "),
+            choiceLabel(action, "pix_fmt", v.pix_fmt)].filter(Boolean).join(" · ");
+        }
+        if (action.operation === "remux_run") return (v.remux_stream_mode === "audio" ? v.remux_audio_target_format : v.remux_target_format || "").toUpperCase();
+        if (action.accepts.includes("link")) return p.youtube_url || p.batch_file;
+        const profile = fieldSet(action).find(field => field.presets);
+        const selected = profile?.presets.find(item => item.id === v[profile.id]);
+        return selected ? fieldLabel(selected) : "";
+      }
+      function drawSteps() {
+        timeline.innerHTML = state.steps.map((step, index) => {
+          const action = actions.get(step.action);
+          const detail = stepDetail(step, action);
+          const current = state.active === step.key ? ' aria-current="step"' : "";
+          return '<li data-row="' + step.key + '"><button type="button" class="mt-icon-button mt-grip" data-grip="' + step.key
+            + '" aria-label="' + html(tr("grip") + " · " + action.label) + '" data-tooltip="' + html(tr("grip")) + '"'
+            + (state.steps.length < 2 ? " disabled" : "") + '>' + icon("grip-vertical") + '</button>'
+            + '<button type="button" class="mt-step cursor-interaction" data-edit="' + step.key + '"' + current + '>'
+            + '<span class="mt-step-number" aria-hidden="true">' + (index + 1) + '.</span><span class="mt-copy">'
+            + '<span class="mt-name mt-step-label">' + html(action.label) + '</span>'
+            + '<span class="mt-detail"' + (detail ? "" : " hidden") + '>' + html(detail) + '</span></span></button>'
+            + '<button type="button" class="mt-icon-button mt-remove cursor-interaction" data-remove="' + step.key
+            + '" aria-label="' + html(tr("remove") + " · " + action.label) + '">' + icon("x") + '</button></li>';
+        }).join("");
+      }
+      function pickerButton(mode) {
+        return '<button type="button" class="mt-icon-button cursor-interaction" data-pick="' + mode
+          + '" aria-label="' + html(tr(mode)) + '" data-tooltip="' + html(tr(mode)) + '">' + icon(pickIcons[mode]) + '</button>';
+      }
+      function simpleInput(field, value, placeholder = "", addition = "") {
+        const kind = ["number","float"].includes(field.kind) ? "number" : "text";
+        const attr = n => field[n] === undefined ? "" : " " + n + '="' + html(field[n]) + '"';
+        return '<input id="' + fieldId(field.id) + '" type="' + kind + '" data-field="' + field.id + '" value="' + html(value)
+          + '" placeholder="' + html(placeholder) + '"' + attr("min") + attr("max") + attr("step") + addition + '>';
+      }
+      function timeRows(values) {
+        const timeInput = (label, key, value, index, placeholder) => '<label class="mt-field"><span class="mt-legend">'
+          + html(label) + '</span><input type="text" data-time="' + key + '" data-index="' + index + '" value="' + html(value)
+          + '" placeholder="' + html(placeholder) + '" spellcheck="false"></label>';
+        const removeTime = (key, index) => '<button type="button" class="mt-icon-button cursor-interaction" data-drop-time="'
+          + key + '" data-index="' + index + '" aria-label="' + html(ru ? "Убрать точку или диапазон" : "Remove point or range") + '">' + icon("x") + '</button>';
+        if (values.trim_action === "split") {
+          const points = values.trim_points?.length ? values.trim_points : [""];
+          return '<div class="mt-fields">' + points.map((point, index) => '<div class="mt-time-row mt-point">'
+            + timeInput(tr("point") + " " + (index + 1), "point", point, index, "00:01:28,400")
+            + (points.length > 1 ? removeTime("point", index) : "") + '</div>').join("")
+            + (points.length < catalog.splitLimit ? '<button class="mt-ghost cursor-interaction" type="button" data-add-time="point">+ ' + html(tr("addPoint")) + '</button>' : "") + '</div>';
+        }
+        const rows = [{start: values.trim_start, end: values.trim_end}, ...(values.trim_rows || [])];
+        return '<div class="mt-fields">' + rows.map((row, index) => '<div class="mt-time-row">'
+          + timeInput(tr("start"), "start", row.start, index, values.trim_action === "cut" ? "00:00:05,000" : tr("fromStart"))
+          + timeInput(tr("end"), "end", row.end, index, values.trim_action === "cut" ? "00:00:10,000" : tr("toEnd"))
+          + (index ? removeTime("row", index) : "") + '</div>').join("")
+          + '<p class="mt-hint">' + html(tr("timeFormat")) + '</p>'
+          + (rows.length < catalog.rowLimit ? '<button class="mt-ghost cursor-interaction" type="button" data-add-time="row">+ ' + html(tr("range")) + '</button>' : "") + '</div>';
+      }
+      function drawField(field, values, step) {
+        const id = field.id;
+        const value = values[id];
+        const label = id === "trim_split_duration" ? tr("interval") : fieldLabel(field);
+        if (id === "trim_rows") return timeRows(values);
+        if (field.kind === "checkbox") {
+          return '<label class="mt-tick"><input type="checkbox" data-field="' + id + '"' + (value ? " checked" : "") + '>'
+            + '<span>' + html(label) + '</span></label>';
+        }
+        const options = field.presets || field.options;
+        if (options?.length) {
+          const items = options.map((option, index) => ({option, index, value: option.value ?? option.id}))
+            .filter(({option}) => visible(option, values));
+          if (field.kind === "checkboxes") {
+            const ticks = Array.isArray(value) ? value : [];
+            return '<fieldset class="mt-field"><legend class="mt-legend">' + html(label) + '</legend><div class="mt-options">'
+              + items.map((item) => '<label class="mt-tick"><input type="checkbox" data-tick="' + id + '" data-index="' + item.index + '"'
+                + (ticks.includes(item.value) ? " checked" : "") + (unavailable(item.option, values) ? " disabled" : "")
+                + '><span>' + html(fieldLabel(item.option)) + '</span></label>').join("") + '</div></fieldset>';
+          }
+          if (field.kind === "radio" && items.length <= 5) {
+            return '<fieldset class="mt-field"><legend class="mt-legend">' + html(label) + '</legend><div class="mt-options">'
+              + items.map(item => '<button type="button" class="mt-choice cursor-interaction" data-choice="' + id + '" data-index="' + item.index
+                + '" aria-pressed="' + (item.value === value) + '"' + (unavailable(item.option, values) ? " disabled" : "") + '>'
+                + html(fieldLabel(item.option)) + '</button>').join("") + '</div></fieldset>';
+          }
+          return '<label class="mt-field"><span class="mt-legend">' + html(label) + '</span><select data-select="' + id + '">'
+            + items.map(item => '<option value="' + item.index + '"' + (item.value === value ? " selected" : "")
+              + (unavailable(item.option, values) ? " disabled" : "") + '>' + html(fieldLabel(item.option)) + '</option>').join("")
+            + '</select></label>';
+        }
+        const explicit = step.parameters[id];
+        let input = simpleInput(field, explicit ?? (id === "trim_split_duration" || id === "batch_file" ? "" : value), field.placeholder || "");
+        let hint = "";
+        if (id === "trim_split_duration") hint = '<p class="mt-hint">' + html(tr("intervalHint")) + '</p>';
+        if (id === "lut_file") {
+          input = '<div class="mt-file">' + simpleInput(field, explicit, tr("chooseLut"), ' list="mt-luts" spellcheck="false"')
+            + pickerButton("lut-file") + '</div><datalist id="mt-luts">'
+            + catalog.luts.map(lut => '<option value="' + html(lut.path) + '">' + html(lut.name) + '</option>').join("") + '</datalist>';
+        }
+        return '<div class="mt-field"><label class="mt-legend" for="' + fieldId(id) + '">' + html(label) + '</label>' + input + hint + '</div>';
+      }
+      function drawContent() {
+        const step = activeStep();
+        shell.toggleAttribute("data-editing", Boolean(step));
+        if (!step) {
+          content.innerHTML = state.steps.length ? "" : '<div class="mt-empty"><h3>' + html(tr("empty"))
+            + '</h3><p class="mt-hint">' + html(tr("emptyHint")) + '</p><div class="mt-buttons">'
+            + (actions.has("cut/split") && actions.has("audio/extract") ? '<button class="mt-choice cursor-interaction" type="button" data-example="split">' + html(tr("exampleSplit")) + '</button>' : "")
+            + (actions.has("color/grading_run") ? '<button class="mt-choice cursor-interaction" type="button" data-example="lut">' + html(tr("exampleLut")) + '</button>' : "")
+            + '</div></div>';
+          return;
+        }
+        const action = actions.get(step.action);
+        const values = effective(step);
+        const [main, advanced] = orderedFields(action, values);
+        const fields = items => items.map(field => drawField(field, values, step)).join("");
+        content.innerHTML = '<div class="mt-editor"><h3>' + html(action.label) + '</h3>'
+          + (action.operation === "trim_run" ? '<p class="mt-hint">' + html(tr(values.trim_media_kind === "audio" ? "audioCutHint" : "videoCutHint")) + '</p>' : "")
+          + '<div class="mt-fields">' + fields(main) + '</div>'
+          + (advanced.length ? '<details' + (state.advanced ? " open" : "") + '><summary class="cursor-interaction">' + html(tr("advanced"))
+            + '</summary><div class="mt-fields">' + fields(advanced) + '</div></details>' : "")
+          + '<p class="mt-error" role="alert"' + (error ? "" : " hidden") + '>' + html(error) + '</p>'
+          + '<div class="mt-editor-footer"><button type="button" class="mt-ghost cursor-interaction" data-back>' + html(tr("back")) + '</button>'
+          + '<button type="button" class="mt-primary cursor-interaction" data-accept>' + html(tr("accept")) + '</button></div></div>';
+      }
+      function draw() {
+        drawTree();
+        drawSteps();
+        drawContent();
+        submit.hidden = !state.steps.length || Boolean(state.active);
+        icons();
+      }
+
+      function open(step) {
+        state.active = step?.key ?? null;
+        state.advanced = false;
+        error = "";
+        save();
+        draw();
+        if (step && matchMedia("(max-width: 555px)").matches) content.querySelector("[data-back]")?.focus({preventScroll: true});
+      }
+      function remove(key) {
+        state.steps = state.steps.filter(step => step.key !== key);
+        if (state.active === key) open(null);
+        else { save(); draw(); }
+      }
+      function move(key, to) {
+        const from = state.steps.findIndex(step => step.key === key);
+        if (from < 0 || from === to || to < 0 || to >= state.steps.length) return;
+        state.steps.splice(to, 0, ...state.steps.splice(from, 1));
+        status.textContent = tr("moved") + " " + (to + 1);
+        save();
+        drawSteps();
+        if (activeStep()) drawContent();
+        icons();
+        timeline.querySelector('[data-grip="' + key + '"]')?.focus({preventScroll: true});
+      }
+      function choose(fieldId, index, checked) {
+        const step = activeStep();
+        const field = fieldSet(actions.get(step.action)).find(item => item.id === fieldId);
+        if (!field) return;
+        const option = (field.options || field.presets || [])[index];
+        if (!option || unavailable(option, effective(step))) return;
+        const value = option.value ?? option.id;
+        if (field.kind === "checkboxes") {
+          const selected = new Set(effective(step)[fieldId] || []);
+          if (checked) selected.add(value); else selected.delete(value);
+          step.parameters[fieldId] = [...selected];
+        } else {
+          if (option.values) for (const key of Object.keys(option.values)) delete step.parameters[key];
+          step.parameters[fieldId] = value;
+        }
+      }
+      function refreshEditor(focusSelector) {
+        error = "";
+        save();
+        drawSteps();
+        drawContent();
+        icons();
+        content.querySelector(focusSelector)?.focus({preventScroll: true});
+      }
+      function setTime(params, type, index, value) {
+        if (type === "point") {
+          const points = params.trim_points || [""];
+          points[index] = value;
+          params.trim_points = points;
+        } else if (index === 0) {
+          params[type === "start" ? "trim_start" : "trim_end"] = value;
+        } else {
+          params.trim_rows[index - 1][type] = value;
+        }
+      }
+      function planForRun() {
+        const plan = structuredClone(state);
+        for (const step of plan.steps) {
+          const original = state.steps.find(item => item.key === step.key);
+          const action = actions.get(step.action);
+          const v = effective(original);
+          const ids = new Set(fieldSet(action).filter(field => visible(field, v)).map(field => field.id));
+          if (action.operation === "trim_run") {
+            if (v.trim_action !== "split") for (const id of ["trim_start","trim_end","trim_rows"]) ids.add(id);
+            else if (v.trim_split_mode !== "duration") ids.add("trim_points");
+          }
+          step.parameters = Object.fromEntries(Object.entries(step.parameters).filter(([id]) => ids.has(id)));
+        }
+        return {schema, source: plan.source, target: plan.target, sourceType: plan.sourceType, steps: plan.steps};
+      }
+      async function handoff(prompt, title, payload) {
+        if (submitting) return;
+        const text = prompt + "\n\n" + JSON.stringify(payload, null, 2);
+        transfer.hidden = true;
+        handoffError.hidden = true;
+        if (typeof window.openai?.sendFollowUpMessage === "function") {
+          submitting = true;
+          try {
+            await window.openai.sendFollowUpMessage({prompt: text, title});
+            return;
+          } catch {
+            handoffError.textContent = tr("transferError");
+            handoffError.hidden = false;
+          } finally {
+            submitting = false;
+          }
+        }
+        transfer.value = text;
+        transfer.hidden = false;
+        transfer.focus();
+        transfer.select();
+      }
+
+      root.querySelectorAll("[data-text]").forEach(item => { item.textContent = tr(item.dataset.text); });
+      root.querySelectorAll(".mt-route [data-pick]").forEach(btn => {
+        const mode = btn.dataset.pick;
+        btn.innerHTML = icon(pickIcons[mode]);
+        btn.setAttribute("aria-label", tr(mode));
+        btn.dataset.tooltip = tr(mode);
+      });
+      pathInput("source").placeholder = tr("defaultSource");
+      pathInput("target").placeholder = tr("defaultTarget");
+      transfer.setAttribute("aria-label", tr("transfer"));
+      filter.innerHTML = sourceTypes.map(type => '<option value="' + type + '">' + html(tr(type)) + '</option>').join("");
+      root.querySelector(".mt-tree").setAttribute("aria-label", tr("empty"));
+      root.querySelector(".mt-flow").setAttribute("aria-label", tr("chain"));
+      syncPaths();
+      draw();
+      useSaved(window.openai?.widgetState?.privateContent);
+      window.addEventListener("openai:set_globals", event => {
+        useSaved(event.detail?.globals?.widgetState?.privateContent);
+        icons();
+      });
+
+      root.addEventListener("input", event => {
+        const input = event.target;
+        const d = input.dataset;
+        if (d.route) {
+          state[d.route] = input.value;
+          save();
+          return;
+        }
+        const step = activeStep();
+        if (!step) return;
+        const params = step.parameters;
+        if (d.time) setTime(params, d.time, Number(d.index), input.value);
+        else if (d.field && input.type !== "checkbox") {
+          if (input.type === "number") {
+            if (Number.isFinite(input.valueAsNumber)) params[d.field] = input.valueAsNumber;
+            else delete params[d.field];
+          } else params[d.field] = input.value;
+        } else return;
+        const summary = timeline.querySelector('[data-row="' + step.key + '"] .mt-detail');
+        if (summary) {
+          const detail = stepDetail(step, actions.get(step.action));
+          summary.textContent = detail;
+          summary.hidden = !detail;
+        }
+        const message = content.querySelector('[role="alert"]');
+        if (message) message.hidden = true;
+        save();
+      });
+      root.addEventListener("change", event => {
+        const input = event.target;
+        const d = input.dataset;
+        if (input === filter) {
+          state.sourceType = filter.value;
+          save();
+          draw();
+        } else if (d.select || d.tick) {
+          choose(d.select || d.tick, Number(d.tick ? d.index : input.value), input.checked);
+          refreshEditor(d.tick ? '[data-tick="' + d.tick + '"][data-index="' + d.index + '"]' : '[data-select="' + d.select + '"]');
+        } else if (d.field && input.type === "checkbox") {
+          activeStep().parameters[d.field] = input.checked;
+          refreshEditor('[data-field="' + d.field + '"]');
+        } else if (d.route === "source" && activeStep()) {
+          drawSteps();
+          drawContent();
+          icons();
+        }
+      });
+      root.addEventListener("toggle", event => {
+        if (event.target.tagName !== "DETAILS" || !event.target.isConnected || !activeStep()) return;
+        const advanced = event.target.open;
+        if (state.advanced !== advanced) { state.advanced = advanced; save(); }
+      }, true);
+      root.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button || !root.contains(button)) return;
+        const d = button.dataset;
+        const step = activeStep();
+        if (d.section) {
+          state.expanded = state.expanded.includes(d.section) ? state.expanded.filter(id => id !== d.section) : [...state.expanded, d.section];
+          save();
+          drawTree();
+          icons();
+          list.querySelector('[data-section="' + d.section + '"]')?.focus({preventScroll: true});
+        } else if (d.action) {
+          const old = state.steps.find(item => item.action === d.action);
+          if (old) remove(old.key);
+          else {
+            const added = newStep(d.action);
+            state.steps.push(added);
+            open(actions.get(d.action).quick ? null : added);
+          }
+        } else if (d.edit) {
+          const row = state.steps.find(item => item.key === d.edit);
+          open(actions.get(row.action).quick ? null : row);
+        } else if (d.remove) {
+          remove(d.remove);
+        } else if (d.back !== undefined) {
+          open(null);
+        } else if (d.accept !== undefined) {
+          error = validation(step);
+          if (error) { drawContent(); icons(); } else open(null);
+        } else if (d.choice) {
+          choose(d.choice, Number(d.index));
+          refreshEditor('[data-choice="' + d.choice + '"][data-index="' + d.index + '"]');
+        } else if (d.addTime || d.dropTime) {
+          const p = step.parameters;
+          if (d.addTime === "point") p.trim_points = [...(p.trim_points || [""]), ""];
+          if (d.addTime === "row") p.trim_rows = [...(p.trim_rows || []), {start: "", end: ""}];
+          if (d.dropTime === "point") p.trim_points.splice(Number(d.index), 1);
+          if (d.dropTime === "row") p.trim_rows.splice(Number(d.index) - 1, 1);
+          const type = d.addTime === "point" ? "point" : "start";
+          const index = d.addTime === "point" ? p.trim_points.length - 1 : p.trim_rows?.length || 0;
+          refreshEditor(d.addTime ? '[data-time="' + type + '"][data-index="' + index + '"]' : "[data-add-time]");
+        } else if (d.example === "split") {
+          const split = newStep("cut/split");
+          split.parameters = {trim_split_mode: "duration", trim_split_duration: "89"};
+          state.steps.push(split);
+          const audio = newStep("audio/extract");
+          audio.parameters.audio_profile = "copy_auto";
+          state.steps.push(audio);
+          state.sourceType = "video";
+          state.expanded = ["cut", "audio"];
+          syncPaths();
+          open(null);
+        } else if (d.example === "lut") {
+          const lut = newStep("color/grading_run");
+          lut.parameters = {grading_profile: "lut_x264", target_codecs: ["x264"], output_container: "mp4", pix_fmt: "yuv422p"};
+          state.steps.push(lut);
+          state.sourceType = "video";
+          state.expanded = ["color"];
+          syncPaths();
+          open(lut);
+        } else if (d.pick) {
+          const prompt = ru ? "Открой диалог Audion Media Tools по SKILL.md и верни дерево с сохранёнными настройками."
+            : "Open the Audion Media Tools picker using SKILL.md and return the tree with its settings preserved.";
+          handoff(prompt, tr(d.pick), {picker: d.pick, language, state});
+        } else if (d.send !== undefined) {
+          const incomplete = state.steps.find(item => validation(item));
+          if (incomplete) { open(incomplete); error = validation(incomplete); drawContent(); icons(); return; }
+          const prompt = ru ? "Выполни эту цепочку в Audion Media Tools в указанном порядке по SKILL.md. Проверь chain-result.json и сообщи, где результат."
+            : "Run this Audion Media Tools chain in order using SKILL.md. Check chain-result.json and report the result paths.";
+          handoff(prompt, tr("send"), planForRun());
+        }
+      });
+      timeline.addEventListener("keydown", event => {
+        const key = event.target.dataset.grip;
+        if (!key || !["ArrowUp","ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        move(key, state.steps.findIndex(step => step.key === key) + (event.key === "ArrowUp" ? -1 : 1));
+      });
+      timeline.addEventListener("pointerdown", event => {
+        const handle = event.target.closest("[data-grip]");
+        if (!handle || handle.disabled || event.button !== 0 || drag) return;
+        const row = handle.closest("[data-row]");
+        handle.setPointerCapture(event.pointerId);
+        drag = {key: row.dataset.row, row, handle, id: event.pointerId, y: event.clientY, to: -1};
+      });
+      timeline.addEventListener("pointermove", event => {
+        if (event.pointerId !== drag?.id || Math.abs(event.clientY - drag.y) < 4 && drag.to < 0) return;
+        const rows = Array.from(timeline.children);
+        const others = rows.filter(row => row !== drag.row);
+        const index = others.findIndex(row => {
+          const rect = row.getBoundingClientRect();
+          return event.clientY < rect.top + rect.height / 2;
+        });
+        drag.to = index === -1 ? others.length : index;
+        drag.row.dataset.dragging = "";
+        for (const row of rows) delete row.dataset.drop;
+        const mark = others[drag.to] || others.at(-1);
+        mark.dataset.drop = index === -1 ? "after" : "before";
+      });
+      for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        timeline.addEventListener(name, event => {
+          if (event.pointerId !== drag?.id) return;
+          const ended = drag;
+          drag = null;
+          for (const row of timeline.children) { delete row.dataset.drop; delete row.dataset.dragging; }
+          if (name === "pointerup" && ended.to >= 0) move(ended.key, ended.to);
+        });
+      }
+    })();
+  </script>
+</div>

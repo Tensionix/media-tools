@@ -290,13 +290,7 @@ public partial class MainWindow
     {
         if (IoBusy) { Tell("идёт операция: пути не меняются", refused: true); return; }
         var held = source ? _source : _target;
-        IStorageFolder? from = null;
-        try
-        {
-            var start = await FolderExists(held) ? held : Path.GetDirectoryName(held);
-            if (!string.IsNullOrEmpty(start) && await FolderExists(start)) from = await StorageProvider.TryGetFolderFromPathAsync(start);
-        }
-        catch { }
+        using var from = await PathPicker.StartFolder(StorageProvider, held);
         var picked = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
             Title = Lang.T(source ? "Папка-источник" : "Папка назначения"), AllowMultiple = false, SuggestedStartLocation = from,
@@ -311,13 +305,7 @@ public partial class MainWindow
     async void PickFile()
     {
         if (IoBusy) { Tell("идёт операция: пути не меняются", refused: true); return; }
-        IStorageFolder? from = null;
-        try
-        {
-            var start = await FolderExists(_source) ? _source : Path.GetDirectoryName(_source);
-            if (!string.IsNullOrEmpty(start) && await FolderExists(start)) from = await StorageProvider.TryGetFolderFromPathAsync(start);
-        }
-        catch { }
+        using var from = await PathPicker.StartFolder(StorageProvider, _source);
         var picked = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = Lang.T("Один файл как источник"), AllowMultiple = false, SuggestedStartLocation = from,

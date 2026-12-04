@@ -1,6 +1,6 @@
 {
   "schema": "audion.build_licenses.components.v1",
-  "generated_utc": "2026-10-29T01:23:10Z",
+  "generated_utc": "2026-12-04T03:35:49Z",
   "project_id": "audion-media-tools",
   "project_name": "Audion Media Tools",
   "scan_root": ".",
@@ -9,7 +9,7 @@
       "id": "7-zip",
       "name": "7-Zip",
       "normalized_name": "7-zip",
-      "version": "26.5.0",
+      "version": "26.6.0",
       "license_summary": "GNU LGPL / BSD; unRAR restriction where included; see bundled 7-Zip license",
       "license_expression": "LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause",
       "linkage": "separate_program",
@@ -17,14 +17,14 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "42922cdb5589a11d11c7c2ec4cea7a4a8ebb1875b61329457a159b81efa200fa",
+      "artifact_sha256": "7c2a7fc5ff6a48b49adfdf041b3490477702ed2e091bc95bbd55957a1684b7ed",
       "artifact_path": "Tools/7zip/bin/7-zip.chm; Tools/7zip/bin/7za.dll; Tools/7zip/bin/7za.exe; Tools/7zip/bin/7zr.exe; Tools/7zip/bin/7zxa.dll; Tools/7zip/bin/Far/7-ZipEng.hlf; Tools/7zip/bin/Far/7-ZipEng.lng; Tools/7zip/bin/Far/7-ZipFar.dll",
       "obligation_class": "weak_copyleft",
       "redistributable": true,
       "source_reference": {
         "type": "upstream_pin",
         "url": "https://www.7-zip.org/download.html",
-        "version": "26.5.0",
+        "version": "26.6.0",
         "sha256": ""
       },
       "legal_documents": [
@@ -74,7 +74,7 @@
           "source_archive": {
             "type": "upstream_pin",
             "url": "https://www.7-zip.org/download.html",
-            "version": "26.5.0",
+            "version": "26.6.0",
             "sha256": ""
           }
         }
@@ -652,11 +652,11 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "bf3916e8a6b0e8136340a30e7b8ba358c5484fc5a6e295082c6d3f56eb3d3706",
+      "artifact_sha256": "62ea7c85c2d43b95384e16cd0e95691aa216e49af287fa491e44335762373c84",
       "artifact_path": "runtime/Lib/site-packages/build-1.6.1.dist-info/INSTALLER; runtime/Lib/site-packages/build-1.6.1.dist-info/METADATA; runtime/Lib/site-packages/build-1.6.1.dist-info/RECORD; runtime/Lib/site-packages/build-1.6.1.dist-info/WHEEL; runtime/Lib/site-packages/build-1.6.1.dist-info/entry_points.txt; runtime/Lib/site-packages/build-1.6.1.dist-info/licenses/LICENSE; runtime/Lib/site-packages/build/__init__.py; runtime/Lib/site-packages/build/__main__.py",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -664,8 +664,8 @@
       "legal_documents": [
         {
           "sha256": "aaf9a29ca5907971ccf07de025375db34539a8d5eeebce20b46099805722106f",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "build-1.6.1/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "build-1.6.1/LICENSE",
           "raw_size": 1113
         }
       ],
@@ -684,7 +684,7 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "b3e28b842bb3481a5a912bd0927c285c8ce707eb5cf5a51d5440b20bfa4ac8ed",
+      "artifact_sha256": "78efd04ff19beb7cf216b9410dbc5293bd4240f8d5d6f1634aa5249df45434fd",
       "artifact_path": "Tools/cineraw/LICENSE-FFmpeg-LGPLv2.1.txt; Tools/cineraw/LICENSE-libcraw.md; Tools/cineraw/LICENSE-winpthreads.txt; Tools/cineraw/avcodec-63.dll; Tools/cineraw/avformat-63.dll; Tools/cineraw/avutil-61.dll; Tools/cineraw/cineraw-source.json; Tools/cineraw/cineraw.exe",
       "obligation_class": "weak_copyleft",
       "redistributable": true,
@@ -750,24 +750,24 @@
       "id": "click",
       "name": "click",
       "normalized_name": "click",
-      "version": "8.5.0",
+      "version": "8.5.1",
       "license_summary": "BSD-3-Clause",
       "license_expression": "BSD-3-Clause",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "e6afc5fc0a642859df1d799b7988c773434a70d2eb16724a7009bd588c0e5787",
-      "artifact_path": "runtime/Lib/site-packages/click-8.5.0.dist-info/INSTALLER; runtime/Lib/site-packages/click-8.5.0.dist-info/METADATA; runtime/Lib/site-packages/click-8.5.0.dist-info/RECORD; runtime/Lib/site-packages/click-8.5.0.dist-info/WHEEL; runtime/Lib/site-packages/click-8.5.0.dist-info/licenses/LICENSE.txt; runtime/Lib/site-packages/click/__init__.py; runtime/Lib/site-packages/click/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/click/__pycache__/_compat.cpython-312.pyc",
+      "artifact_sha256": "431757bbf37d3c75819ed994d74c7d9d616d16cee7c5cd64768d0c4e2448af1b",
+      "artifact_path": "runtime/Lib/site-packages/click-8.5.1.dist-info/INSTALLER; runtime/Lib/site-packages/click-8.5.1.dist-info/METADATA; runtime/Lib/site-packages/click-8.5.1.dist-info/RECORD; runtime/Lib/site-packages/click-8.5.1.dist-info/WHEEL; runtime/Lib/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt; runtime/Lib/site-packages/click/__init__.py; runtime/Lib/site-packages/click/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/click/__pycache__/_compat.cpython-312.pyc",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
           "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
-          "display_name": "LICENSE_1txt",
-          "source_path": "click-8.5.0/LICENSE_1txt",
+          "display_name": "LICENSE.txt",
+          "source_path": "click-8.5.1/LICENSE.txt",
           "raw_size": 1475
         }
       ],
@@ -782,11 +782,11 @@
       "license_summary": "License :: OSI Approved :: BSD License",
       "license_expression": "BSD",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "b88d0695701e603a8eaf3da1bcec1783345a57f76ab049353f197f9a99e7b925",
+      "artifact_sha256": "50583982b24f12b97700076cc9e142d78205833aaa889add261be53599de2ebc",
       "artifact_path": "runtime/Lib/site-packages/colorama-0.4.6.dist-info/INSTALLER; runtime/Lib/site-packages/colorama-0.4.6.dist-info/METADATA; runtime/Lib/site-packages/colorama-0.4.6.dist-info/RECORD; runtime/Lib/site-packages/colorama-0.4.6.dist-info/WHEEL; runtime/Lib/site-packages/colorama-0.4.6.dist-info/licenses/LICENSE.txt; runtime/Lib/site-packages/colorama/__init__.py; runtime/Lib/site-packages/colorama/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/colorama/__pycache__/ansi.cpython-312.pyc",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -794,8 +794,8 @@
       "legal_documents": [
         {
           "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
-          "display_name": "LICENSE_1txt",
-          "source_path": "colorama-0.4.6/LICENSE_1txt",
+          "display_name": "LICENSE.txt",
+          "source_path": "colorama-0.4.6/LICENSE.txt",
           "raw_size": 1491
         }
       ],
@@ -883,7 +883,7 @@
       "id": "ffmpeg",
       "name": "FFmpeg",
       "normalized_name": "ffmpeg",
-      "version": "9.0.2-full_build-www.gyan.dev",
+      "version": "9.1-full_build-www.gyan.dev",
       "license_summary": "GPL v3",
       "license_expression": "GPL-3.0",
       "linkage": "separate_program",
@@ -891,15 +891,15 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "8effeb9cce27548a9cff6b57c4b482eef7db892975451fa7c8259ab7ff994541",
+      "artifact_sha256": "f4cef2d2fa279f52f73158578355c20a82e7142f348d9710fee6f72b2be41ce4",
       "artifact_path": "Tools/ffmpeg/LICENSE; Tools/ffmpeg/README.txt; Tools/ffmpeg/bin/ffmpeg.exe; Tools/ffmpeg/bin/ffplay.exe; Tools/ffmpeg/bin/ffprobe.exe; Tools/ffmpeg/doc/bootstrap.min.css; Tools/ffmpeg/doc/community.html; Tools/ffmpeg/doc/default.css",
       "obligation_class": "strong_copyleft",
       "redistributable": true,
       "source_reference": {
         "type": "bundled_archive",
-        "path": "Tools\\ffmpeg-9.0.2-source.tar.gz",
-        "version": "9.0.2-full_build-www.gyan.dev",
-        "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/946fcce07b"
+        "path": "Tools\\ffmpeg-9.1-source.tar.gz",
+        "version": "9.1-full_build-www.gyan.dev",
+        "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/74e4393595"
       },
       "legal_documents": [
         {
@@ -958,7 +958,7 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "fd94367167a74c1c8916f9a1faa9d2e57980a39fe945ecba1c0c310349504dee",
+      "artifact_sha256": "0c0bab645a8ddc322ecbd7b20e908e1d0d4208b3996a9e39c5965deec9bfdc16",
       "artifact_path": "system_core/fzf.exe",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -1125,11 +1125,11 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "0bb575fbba49e1c214021bdcfa0c1790a2dac7810a1c2119f010ea312513d865",
+      "artifact_sha256": "d8e67273d2b321562724ef19e67c7f84d1725396c036853003496b6d3c7b7608",
       "artifact_path": "runtime/Lib/site-packages/iniconfig-2.3.1.dist-info/INSTALLER; runtime/Lib/site-packages/iniconfig-2.3.1.dist-info/METADATA; runtime/Lib/site-packages/iniconfig-2.3.1.dist-info/RECORD; runtime/Lib/site-packages/iniconfig-2.3.1.dist-info/WHEEL; runtime/Lib/site-packages/iniconfig-2.3.1.dist-info/licenses/LICENSE; runtime/Lib/site-packages/iniconfig-2.3.1.dist-info/top_level.txt; runtime/Lib/site-packages/iniconfig/__init__.py; runtime/Lib/site-packages/iniconfig/__pycache__/__init__.cpython-312.pyc",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -1137,8 +1137,8 @@
       "legal_documents": [
         {
           "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "iniconfig-2.3.1/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "iniconfig-2.3.1/LICENSE",
           "raw_size": 1098
         }
       ],
@@ -1376,6 +1376,7 @@
       ],
       "metadata": {
         "embedded_in": [
+          "Skill/action-tree.html",
           "Source/Icons.Make.cs",
           "Source/Icons.cs",
           "Source/Core/Manifest.cs",
@@ -1786,7 +1787,7 @@
       "id": "nuget-microsoft.netcore.app.runtime.win-x64",
       "name": "Microsoft.NETCore.App.Runtime.win-x64",
       "normalized_name": "microsoft-netcore-app-runtime-win-x64",
-      "version": "10.0.14",
+      "version": "10.0.15",
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "dynamic_library",
@@ -1801,20 +1802,20 @@
       "source_reference": {
         "type": "upstream_pin",
         "url": "https://github.com/dotnet/dotnet",
-        "version": "10.0.14",
-        "commit": "0427b9abbead3fa64c6655eb4290c537397131fa"
+        "version": "10.0.15",
+        "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7"
       },
       "legal_documents": [
         {
           "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
           "display_name": "LICENSE.TXT",
-          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.14/LICENSE.TXT",
+          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.15/LICENSE.TXT",
           "raw_size": 1139
         },
         {
           "sha256": "c6926930d0181fa515076603e1305461b1bce5275a8b35337d75d2eef3acad4a",
           "display_name": "THIRD-PARTY-NOTICES.TXT",
-          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.14/THIRD-PARTY-NOTICES.TXT",
+          "source_path": "nuget/Microsoft.NETCore.App.Runtime.win-x64/10.0.15/THIRD-PARTY-NOTICES.TXT",
           "raw_size": 78041
         }
       ],
@@ -1825,7 +1826,7 @@
         ],
         "runtime_pack": true,
         "copyright": "© Microsoft Corporation. All rights reserved.",
-        "nuget": "https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.14"
+        "nuget": "https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.15"
       },
       "license_fingerprint": "cedbe796343121b119bc022839827dadce16619abe9ae08ad9b3d65b240af93c"
     },
@@ -2421,7 +2422,7 @@
       "id": "mpv",
       "name": "mpv",
       "normalized_name": "mpv",
-      "version": "mpv v0.41.0-1227-ge471496c5",
+      "version": "mpv v0.42.0-248-g97f1d5071",
       "license_summary": "GPL v2 or later",
       "license_expression": "GPL-2.0-or-later",
       "linkage": "separate_program",
@@ -2429,15 +2430,15 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "804cdc8bbf229e1ae7bbb8499370ba3bcb566026033f5f9cf8728a01ce1b6fa0",
-      "artifact_path": "Tools/mpv-e471496c5-source.tar.gz; Tools/mpv-ffmpeg-9a861e968-source.tar.gz; Tools/mpv-winbuild-20261021-source.tar.gz; Tools/mpv/COPYRIGHT; Tools/mpv/LICENSE.GPL; Tools/mpv/SOURCES.txt; Tools/mpv/bin/d3dcompiler_43.dll; Tools/mpv/bin/doc/manual.pdf",
+      "artifact_sha256": "6a7b986b75915c21995f91d4c492198054fcaac9dcc95ca794bcaef63de29258",
+      "artifact_path": "Tools/mpv-97f1d5071-source.tar.gz; Tools/mpv-ffmpeg-2c28a8c9a-source.tar.gz; Tools/mpv-winbuild-20261204-source.tar.gz; Tools/mpv/COPYRIGHT; Tools/mpv/LICENSE.GPL; Tools/mpv/SOURCES.txt; Tools/mpv/bin/d3dcompiler_43.dll; Tools/mpv/bin/doc/manual.pdf",
       "obligation_class": "strong_copyleft",
       "redistributable": true,
       "source_reference": {
         "type": "bundled_archive",
-        "path": "Tools\\mpv-e471496c5-source.tar.gz",
-        "version": "mpv v0.41.0-1227-ge471496c5",
-        "url": "https://codeload.github.com/mpv-player/mpv/tar.gz/e471496c5"
+        "path": "Tools\\mpv-97f1d5071-source.tar.gz",
+        "version": "mpv v0.42.0-248-g97f1d5071",
+        "url": "https://codeload.github.com/mpv-player/mpv/tar.gz/97f1d5071"
       },
       "legal_documents": [
         {
@@ -2526,37 +2527,37 @@
       "id": "packaging",
       "name": "packaging",
       "normalized_name": "packaging",
-      "version": "26.3",
+      "version": "26.4",
       "license_summary": "Apache-2.0 OR BSD-2-Clause",
       "license_expression": "BSD-2-Clause",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "152d63272fd2224e948874ea125e69137df260cf7b23fd323d7e493e02603571",
-      "artifact_path": "runtime/Lib/site-packages/packaging-26.3.dist-info/INSTALLER; runtime/Lib/site-packages/packaging-26.3.dist-info/METADATA; runtime/Lib/site-packages/packaging-26.3.dist-info/RECORD; runtime/Lib/site-packages/packaging-26.3.dist-info/REQUESTED; runtime/Lib/site-packages/packaging-26.3.dist-info/WHEEL; runtime/Lib/site-packages/packaging-26.3.dist-info/licenses/LICENSE; runtime/Lib/site-packages/packaging-26.3.dist-info/licenses/LICENSE.APACHE; runtime/Lib/site-packages/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "artifact_sha256": "4a60e6fca1f76c2749cb7faee97c7d25faa28c40ef4ba88c7c5fdd00d7e66aee",
+      "artifact_path": "runtime/Lib/site-packages/packaging-26.4.dist-info/INSTALLER; runtime/Lib/site-packages/packaging-26.4.dist-info/METADATA; runtime/Lib/site-packages/packaging-26.4.dist-info/RECORD; runtime/Lib/site-packages/packaging-26.4.dist-info/REQUESTED; runtime/Lib/site-packages/packaging-26.4.dist-info/WHEEL; runtime/Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE; runtime/Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE; runtime/Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
           "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "packaging-26.3/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "packaging-26.4/LICENSE",
           "raw_size": 197
         },
         {
-          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
-          "display_name": "LICENSE_1BSD",
-          "source_path": "packaging-26.3/LICENSE_1BSD",
-          "raw_size": 1344
+          "sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
+          "display_name": "LICENSE.APACHE",
+          "source_path": "packaging-26.4/LICENSE.APACHE",
+          "raw_size": 10174
         },
         {
-          "sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
-          "display_name": "LICENSE_1APACHE",
-          "source_path": "packaging-26.3/LICENSE_1APACHE",
-          "raw_size": 10174
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "display_name": "LICENSE.BSD",
+          "source_path": "packaging-26.4/LICENSE.BSD",
+          "raw_size": 1344
         }
       ],
       "metadata": {},
@@ -2566,172 +2567,172 @@
       "id": "pip",
       "name": "pip",
       "normalized_name": "pip",
-      "version": "26.2.2",
+      "version": "26.3",
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "7c4641254182bfb54850f220ed9c2616b7688b93b11eb2c6ab28aa372eef5e02",
-      "artifact_path": "runtime/Lib/site-packages/pip-26.2.2.dist-info/INSTALLER; runtime/Lib/site-packages/pip-26.2.2.dist-info/METADATA; runtime/Lib/site-packages/pip-26.2.2.dist-info/RECORD; runtime/Lib/site-packages/pip-26.2.2.dist-info/REQUESTED; runtime/Lib/site-packages/pip-26.2.2.dist-info/WHEEL; runtime/Lib/site-packages/pip-26.2.2.dist-info/entry_points.txt; runtime/Lib/site-packages/pip-26.2.2.dist-info/licenses/AUTHORS.txt; runtime/Lib/site-packages/pip-26.2.2.dist-info/licenses/LICENSE.txt",
+      "artifact_sha256": "889422eca377a984504aa4bc98dc9a7c172f364e0ae6345dafb857860df3ad73",
+      "artifact_path": "runtime/Lib/site-packages/pip-26.3.dist-info/INSTALLER; runtime/Lib/site-packages/pip-26.3.dist-info/METADATA; runtime/Lib/site-packages/pip-26.3.dist-info/RECORD; runtime/Lib/site-packages/pip-26.3.dist-info/REQUESTED; runtime/Lib/site-packages/pip-26.3.dist-info/WHEEL; runtime/Lib/site-packages/pip-26.3.dist-info/entry_points.txt; runtime/Lib/site-packages/pip-26.3.dist-info/licenses/AUTHORS.txt; runtime/Lib/site-packages/pip-26.3.dist-info/licenses/LICENSE.txt",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
-          "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
-          "display_name": "LICENSE_12.txt",
-          "source_path": "pip-26.2.2/LICENSE_12.txt",
-          "raw_size": 1056
-        },
-        {
-          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
-          "display_name": "LICENSE_13.txt",
-          "source_path": "pip-26.2.2/LICENSE_13.txt",
-          "raw_size": 1072
-        },
-        {
-          "sha256": "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
-          "display_name": "LICENSE_14.txt",
-          "source_path": "pip-26.2.2/LICENSE_14.txt",
-          "raw_size": 11325
+          "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+          "display_name": "LICENSE.txt",
+          "source_path": "pip-26.3/LICENSE.txt",
+          "raw_size": 558
         },
         {
           "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
-          "display_name": "LICENSE_15.txt",
-          "source_path": "pip-26.2.2/LICENSE_15.txt",
+          "display_name": "LICENSE",
+          "source_path": "pip-26.3/LICENSE",
           "raw_size": 989
         },
         {
-          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
-          "display_name": "LICENSE_1md",
-          "source_path": "pip-26.2.2/LICENSE_1md",
-          "raw_size": 1541
-        },
-        {
-          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
-          "display_name": "LICENSE_16.txt",
-          "source_path": "pip-26.2.2/LICENSE_16.txt",
-          "raw_size": 1331
-        },
-        {
-          "sha256": "81932e77fef4cec306da54caf7d4d221dfd0f6fb6da214c712e36cb95ac47906",
-          "display_name": "LICENSE_17.txt",
-          "source_path": "pip-26.2.2/LICENSE_17.txt",
-          "raw_size": 10142
-        },
-        {
-          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
-          "display_name": "LICENSE_18.txt",
-          "source_path": "pip-26.2.2/LICENSE_18.txt",
-          "raw_size": 197
-        },
-        {
-          "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
-          "display_name": "LICENSE_19.txt",
-          "source_path": "pip-26.2.2/LICENSE_19.txt",
-          "raw_size": 751
-        },
-        {
-          "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
-          "display_name": "LICENSE_20.txt",
-          "source_path": "pip-26.2.2/LICENSE_20.txt",
-          "raw_size": 1086
-        },
-        {
           "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
-          "display_name": "LICENSE_4txt",
-          "source_path": "pip-26.2.2/LICENSE_4txt",
+          "display_name": "LICENSE_1txt",
+          "source_path": "pip-26.3/LICENSE_1txt",
           "raw_size": 14531
         },
         {
-          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
-          "display_name": "LICENSE_5txt",
-          "source_path": "pip-26.2.2/LICENSE_5txt",
-          "raw_size": 1093
+          "sha256": "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
+          "display_name": "LICENSE_1.txt",
+          "source_path": "pip-26.3/LICENSE_1.txt",
+          "raw_size": 11325
         },
         {
-          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
-          "display_name": "LICENSE_21.txt",
-          "source_path": "pip-26.2.2/LICENSE_21.txt",
-          "raw_size": 1089
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "display_name": "LICENSE.md",
+          "source_path": "pip-26.3/LICENSE.md",
+          "raw_size": 1541
+        },
+        {
+          "sha256": "9e98249234446e96ab6cd2ac59cbb2f7bfcb15a8e21a00548e1e14da939b6927",
+          "display_name": "COPYING",
+          "source_path": "pip-26.3/COPYING",
+          "raw_size": 614
+        },
+        {
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "display_name": "LICENSE_2.txt",
+          "source_path": "pip-26.3/LICENSE_2.txt",
+          "raw_size": 197
+        },
+        {
+          "sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
+          "display_name": "LICENSE.APACHE",
+          "source_path": "pip-26.3/LICENSE.APACHE",
+          "raw_size": 10174
         },
         {
           "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
-          "display_name": "LICENSE_1BSD",
-          "source_path": "pip-26.2.2/LICENSE_1BSD",
+          "display_name": "LICENSE.BSD",
+          "source_path": "pip-26.3/LICENSE.BSD",
           "raw_size": 1344
         },
         {
           "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-          "display_name": "LICENSE_22.txt",
-          "source_path": "pip-26.2.2/LICENSE_22.txt",
+          "display_name": "LICENSE_3.txt",
+          "source_path": "pip-26.3/LICENSE_3.txt",
           "raw_size": 1023
         },
         {
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "display_name": "LICENSE_4.txt",
+          "source_path": "pip-26.3/LICENSE_4.txt",
+          "raw_size": 1089
+        },
+        {
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "display_name": "LICENSE_5.txt",
+          "source_path": "pip-26.3/LICENSE_5.txt",
+          "raw_size": 1331
+        },
+        {
           "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
-          "display_name": "LICENSE_23.txt",
-          "source_path": "pip-26.2.2/LICENSE_23.txt",
+          "display_name": "LICENSE_6.txt",
+          "source_path": "pip-26.3/LICENSE_6.txt",
           "raw_size": 1081
         },
         {
-          "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
-          "display_name": "LICENSE_6txt",
-          "source_path": "pip-26.2.2/LICENSE_6txt",
-          "raw_size": 558
+          "sha256": "81932e77fef4cec306da54caf7d4d221dfd0f6fb6da214c712e36cb95ac47906",
+          "display_name": "LICENSE_7.txt",
+          "source_path": "pip-26.3/LICENSE_7.txt",
+          "raw_size": 10142
         },
         {
-          "sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
-          "display_name": "LICENSE_1APACHE",
-          "source_path": "pip-26.2.2/LICENSE_1APACHE",
-          "raw_size": 10174
+          "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+          "display_name": "LICENSE_8.txt",
+          "source_path": "pip-26.3/LICENSE_8.txt",
+          "raw_size": 751
         },
         {
-          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
-          "display_name": "LICENSE_7txt",
-          "source_path": "pip-26.2.2/LICENSE_7txt",
+          "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+          "display_name": "LICENSE_9.txt",
+          "source_path": "pip-26.3/LICENSE_9.txt",
+          "raw_size": 1056
+        },
+        {
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "display_name": "LICENSE_10.txt",
+          "source_path": "pip-26.3/LICENSE_10.txt",
+          "raw_size": 1072
+        },
+        {
+          "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+          "display_name": "LICENSE_11.txt",
+          "source_path": "pip-26.3/LICENSE_11.txt",
+          "raw_size": 1086
+        },
+        {
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+          "display_name": "LICENSE_2txt",
+          "source_path": "pip-26.3/LICENSE_2txt",
           "raw_size": 1093
         },
         {
-          "sha256": "9e98249234446e96ab6cd2ac59cbb2f7bfcb15a8e21a00548e1e14da939b6927",
-          "display_name": "COPYING_1.txt",
-          "source_path": "pip-26.2.2/COPYING_1.txt",
-          "raw_size": 614
+          "sha256": "f8998e1ed3151771c2fbc899ccf0e18b0817d425dff4983eb0fede4e48db47e4",
+          "display_name": "AUTHORS.txt",
+          "source_path": "pip-26.3/AUTHORS.txt",
+          "raw_size": 12239
         },
         {
-          "sha256": "4eb1fb1705e2def898e81bcba19c3aac80620d27ba3569d6a6df7b4629d1b5c2",
-          "display_name": "AUTHORS_1txt",
-          "source_path": "pip-26.2.2/AUTHORS_1txt",
-          "raw_size": 12139
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+          "display_name": "LICENSE_3txt",
+          "source_path": "pip-26.3/LICENSE_3txt",
+          "raw_size": 1093
         }
       ],
       "metadata": {},
-      "license_fingerprint": "8046bf7158e104c73acea8360fb24abf0244a321c6ad8c398e359a7f34ed3b58"
+      "license_fingerprint": "a93cc95b836cf2abc391f42ccb3f4d074eb67a669b7dee812368407db19c21cb"
     },
     {
       "id": "pip-tools",
       "name": "pip-tools",
       "normalized_name": "pip-tools",
-      "version": "7.6.2",
+      "version": "7.7.0",
       "license_summary": "BSD-3-Clause",
       "license_expression": "BSD-3-Clause",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "6f92d6363717c026b5d9f2d392d47fdc98741662cead10ab3ee6c34797a9fd28",
-      "artifact_path": "runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/INSTALLER; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/METADATA; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/RECORD; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/REQUESTED; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/WHEEL; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/entry_points.txt; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/licenses/LICENSE; runtime/Lib/site-packages/pip_tools-7.6.2.dist-info/top_level.txt",
+      "artifact_sha256": "3e232147d6e17488911bddcc36c158aa163489d46d0712011df0a6de801b081a",
+      "artifact_path": "runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/INSTALLER; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/METADATA; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/RECORD; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/REQUESTED; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/WHEEL; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/entry_points.txt; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/licenses/LICENSE; runtime/Lib/site-packages/pip_tools-7.7.0.dist-info/top_level.txt",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
           "sha256": "075f22737ed9245d386a23968c7ec906f66dfb7af35c3ff920aabd165a8ae920",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "pip-tools-7.6.2/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "pip-tools-7.7.0/LICENSE",
           "raw_size": 1522
         }
       ],
@@ -2746,11 +2747,11 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "21cd2f12fcfc132c1fd4913c23f2073b76fa86f6f041c604e601ef9776bc7739",
+      "artifact_sha256": "017c8142c3c4df10da1b9d0351c0e68f856e631629a5991a305b8f97c192e51d",
       "artifact_path": "runtime/Lib/site-packages/pluggy-1.7.0.dist-info/INSTALLER; runtime/Lib/site-packages/pluggy-1.7.0.dist-info/METADATA; runtime/Lib/site-packages/pluggy-1.7.0.dist-info/RECORD; runtime/Lib/site-packages/pluggy-1.7.0.dist-info/WHEEL; runtime/Lib/site-packages/pluggy-1.7.0.dist-info/licenses/LICENSE; runtime/Lib/site-packages/pluggy-1.7.0.dist-info/top_level.txt; runtime/Lib/site-packages/pluggy/__init__.py; runtime/Lib/site-packages/pluggy/__pycache__/__init__.cpython-312.pyc",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -2758,8 +2759,8 @@
       "legal_documents": [
         {
           "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "pluggy-1.7.0/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "pluggy-1.7.0/LICENSE",
           "raw_size": 1110
         }
       ],
@@ -2774,27 +2775,27 @@
       "license_summary": "BSD-2-Clause",
       "license_expression": "BSD-2-Clause",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "315421c3dc32b672e024d74dc803cd12f3c466ceaea892ff0e1edde7c6a33eae",
+      "artifact_sha256": "a2241d86d4d3b2ddde2da6092ba154f8ae90b0f4ea7a465683a05f15cbb5e0e7",
       "artifact_path": "runtime/Lib/site-packages/pygments-2.21.0.dist-info/INSTALLER; runtime/Lib/site-packages/pygments-2.21.0.dist-info/METADATA; runtime/Lib/site-packages/pygments-2.21.0.dist-info/RECORD; runtime/Lib/site-packages/pygments-2.21.0.dist-info/WHEEL; runtime/Lib/site-packages/pygments-2.21.0.dist-info/entry_points.txt; runtime/Lib/site-packages/pygments-2.21.0.dist-info/licenses/AUTHORS; runtime/Lib/site-packages/pygments-2.21.0.dist-info/licenses/LICENSE; runtime/Lib/site-packages/pygments/__init__.py",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
-          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "pygments-2.21.0/LICENSE_1.txt",
-          "raw_size": 1331
+          "sha256": "ea74b9158f4587191549080d5713701859bf6f7b61ce491020338128131847f3",
+          "display_name": "AUTHORS",
+          "source_path": "pygments-2.21.0/AUTHORS",
+          "raw_size": 11048
         },
         {
-          "sha256": "ea74b9158f4587191549080d5713701859bf6f7b61ce491020338128131847f3",
-          "display_name": "AUTHORS_1.txt",
-          "source_path": "pygments-2.21.0/AUTHORS_1.txt",
-          "raw_size": 11048
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "display_name": "LICENSE",
+          "source_path": "pygments-2.21.0/LICENSE",
+          "raw_size": 1331
         }
       ],
       "metadata": {},
@@ -2808,11 +2809,11 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "eea1829c7f7a1d8318115a8dfee8ebbe008a9882dd6778e5809fb701c5379669",
+      "artifact_sha256": "738fe31f9321efa0e58b2f2963c2347c7ded4df46a82cae87224d38cb5e77dd6",
       "artifact_path": "runtime/Lib/site-packages/pyproject_hooks-1.3.3.dist-info/INSTALLER; runtime/Lib/site-packages/pyproject_hooks-1.3.3.dist-info/METADATA; runtime/Lib/site-packages/pyproject_hooks-1.3.3.dist-info/RECORD; runtime/Lib/site-packages/pyproject_hooks-1.3.3.dist-info/WHEEL; runtime/Lib/site-packages/pyproject_hooks-1.3.3.dist-info/licenses/LICENSE; runtime/Lib/site-packages/pyproject_hooks/__init__.py; runtime/Lib/site-packages/pyproject_hooks/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/pyproject_hooks/__pycache__/_impl.cpython-312.pyc",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -2820,8 +2821,8 @@
       "legal_documents": [
         {
           "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "pyproject-hooks-1.3.3/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "pyproject-hooks-1.3.3/LICENSE",
           "raw_size": 1081
         }
       ],
@@ -2836,11 +2837,11 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "77c788ed328ef4080f2877d92345b9d303714de924209ac774557bcf4cf2f03a",
+      "artifact_sha256": "4852e03529c5c1df1cb5f923c946d8e372f5b4ceafb03659b706256e2026819f",
       "artifact_path": "runtime/Lib/site-packages/__pycache__/py.cpython-312.pyc; runtime/Lib/site-packages/_pytest/__init__.py; runtime/Lib/site-packages/_pytest/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/_pytest/__pycache__/_argcomplete.cpython-312.pyc; runtime/Lib/site-packages/_pytest/__pycache__/_version.cpython-312.pyc; runtime/Lib/site-packages/_pytest/__pycache__/approx.cpython-312.pyc; runtime/Lib/site-packages/_pytest/__pycache__/cacheprovider.cpython-312.pyc; runtime/Lib/site-packages/_pytest/__pycache__/capture.cpython-312.pyc",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -2848,8 +2849,8 @@
       "legal_documents": [
         {
           "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "pytest-9.2.0/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "pytest-9.2.0/LICENSE",
           "raw_size": 1091
         }
       ],
@@ -2868,7 +2869,7 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "222d598c01e5779e22195e2d8301954fa278246ed847991c2c1fb1e069a2d928",
+      "artifact_sha256": "3a17f739ca3a5cb071ca90af9f6878653a3a2468ff9186fbc0de20d5fc9e7927",
       "artifact_path": "runtime/LICENSE.txt; runtime/Scripts/pip-compile.exe; runtime/Scripts/pip-sync.exe; runtime/Scripts/pip.exe; runtime/Scripts/pip3.12.exe; runtime/Scripts/pip3.exe; runtime/Scripts/py.test.exe; runtime/Scripts/pygmentize.exe",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -2903,24 +2904,24 @@
       "id": "pyyaml",
       "name": "PyYAML",
       "normalized_name": "pyyaml",
-      "version": "6.0.3",
+      "version": "6.0.4",
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "9fab1fc006900b6ad49ce3397a06a451ede88d4692019b5ba76728b153dc4d8b",
-      "artifact_path": "runtime/Lib/site-packages/_yaml/__init__.py; runtime/Lib/site-packages/_yaml/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/INSTALLER; runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/METADATA; runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/RECORD; runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/REQUESTED; runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/WHEEL; runtime/Lib/site-packages/pyyaml-6.0.3.dist-info/licenses/LICENSE",
+      "artifact_sha256": "942cfffdfcf3ac5b6949a8fdcd63cbcd2797e6fdbdda699fcf97ea4aa96e6f8c",
+      "artifact_path": "runtime/Lib/site-packages/_yaml/__init__.py; runtime/Lib/site-packages/_yaml/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/pyyaml-6.0.4.dist-info/INSTALLER; runtime/Lib/site-packages/pyyaml-6.0.4.dist-info/METADATA; runtime/Lib/site-packages/pyyaml-6.0.4.dist-info/RECORD; runtime/Lib/site-packages/pyyaml-6.0.4.dist-info/REQUESTED; runtime/Lib/site-packages/pyyaml-6.0.4.dist-info/WHEEL; runtime/Lib/site-packages/pyyaml-6.0.4.dist-info/licenses/LICENSE",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
           "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
-          "display_name": "LICENSE_1.txt",
-          "source_path": "pyyaml-6.0.3/LICENSE_1.txt",
+          "display_name": "LICENSE",
+          "source_path": "pyyaml-6.0.4/LICENSE",
           "raw_size": 1101
         }
       ],
@@ -3019,99 +3020,99 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "85f7d318168103ed04bbfae18b1fa87926894c1217838c5bcbd657fcec3b809b",
+      "artifact_sha256": "6adcfd6f696afa8b3ca15cf64ce84751d89af009a7229af4720f520fd04d9308",
       "artifact_path": "runtime/Lib/site-packages/_distutils_hack/__init__.py; runtime/Lib/site-packages/_distutils_hack/__pycache__/__init__.cpython-312.pyc; runtime/Lib/site-packages/_distutils_hack/__pycache__/override.cpython-312.pyc; runtime/Lib/site-packages/_distutils_hack/override.py; runtime/Lib/site-packages/distutils-precedence.pth; runtime/Lib/site-packages/setuptools-84.2.1.dist-info/INSTALLER; runtime/Lib/site-packages/setuptools-84.2.1.dist-info/METADATA; runtime/Lib/site-packages/setuptools-84.2.1.dist-info/RECORD",
       "obligation_class": "permissive",
       "redistributable": true,
       "source_reference": null,
       "legal_documents": [
         {
-          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
-          "display_name": "LICENSE_9.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_9.txt",
-          "raw_size": 1023
-        },
-        {
-          "sha256": "6557adc4bc1d59232e27567a185dd70cf2ecca3154018b0be61ea29cf9e814e2",
-          "display_name": "LICENSE_10.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_10.txt",
-          "raw_size": 7634
-        },
-        {
-          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
-          "display_name": "LICENSE_11.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_11.txt",
-          "raw_size": 1072
-        },
-        {
-          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
-          "display_name": "LICENSE_12.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_12.txt",
-          "raw_size": 1076
-        },
-        {
-          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
-          "display_name": "LICENSE_13.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_13.txt",
-          "raw_size": 197
-        },
-        {
-          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
-          "display_name": "LICENSE_1txt",
-          "source_path": "setuptools-84.2.1/LICENSE_1txt",
-          "raw_size": 1107
-        },
-        {
-          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
-          "display_name": "LICENSE_1BSD",
-          "source_path": "setuptools-84.2.1/LICENSE_1BSD",
-          "raw_size": 1344
-        },
-        {
-          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
-          "display_name": "LICENSE_14.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_14.txt",
-          "raw_size": 1089
+          "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+          "display_name": "LICENSE",
+          "source_path": "setuptools-84.2.1/LICENSE",
+          "raw_size": 10278
         },
         {
           "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
-          "display_name": "LICENSE_15.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_15.txt",
+          "display_name": "LICENSE_1.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_1.txt",
+          "raw_size": 1076
+        },
+        {
+          "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+          "display_name": "LICENSE_2.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_2.txt",
           "raw_size": 1076
         },
         {
           "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
-          "display_name": "LICENSE_16.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_16.txt",
+          "display_name": "LICENSE_3.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_3.txt",
           "raw_size": 1053
         },
         {
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "display_name": "LICENSE_4.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_4.txt",
+          "raw_size": 197
+        },
+        {
           "sha256": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec",
-          "display_name": "LICENSE_1APACHE",
-          "source_path": "setuptools-84.2.1/LICENSE_1APACHE",
+          "display_name": "LICENSE.APACHE",
+          "source_path": "setuptools-84.2.1/LICENSE.APACHE",
           "raw_size": 10174
         },
         {
-          "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
-          "display_name": "LICENSE_17.txt",
-          "source_path": "setuptools-84.2.1/LICENSE_17.txt",
-          "raw_size": 10278
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "display_name": "LICENSE.BSD",
+          "source_path": "setuptools-84.2.1/LICENSE.BSD",
+          "raw_size": 1344
+        },
+        {
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "display_name": "LICENSE_5.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_5.txt",
+          "raw_size": 1089
+        },
+        {
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "display_name": "LICENSE_6.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_6.txt",
+          "raw_size": 1072
+        },
+        {
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+          "display_name": "LICENSE.txt",
+          "source_path": "setuptools-84.2.1/LICENSE.txt",
+          "raw_size": 1107
         },
         {
           "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
-          "display_name": "NOTICE_2.txt",
-          "source_path": "setuptools-84.2.1/NOTICE_2.txt",
+          "display_name": "NOTICE",
+          "source_path": "setuptools-84.2.1/NOTICE",
           "raw_size": 493
         },
         {
           "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
-          "display_name": "NOTICE_3.txt",
-          "source_path": "setuptools-84.2.1/NOTICE_3.txt",
+          "display_name": "NOTICE_1.txt",
+          "source_path": "setuptools-84.2.1/NOTICE_1.txt",
           "raw_size": 18737
+        },
+        {
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "display_name": "LICENSE_7.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_7.txt",
+          "raw_size": 1023
+        },
+        {
+          "sha256": "6557adc4bc1d59232e27567a185dd70cf2ecca3154018b0be61ea29cf9e814e2",
+          "display_name": "LICENSE_8.txt",
+          "source_path": "setuptools-84.2.1/LICENSE_8.txt",
+          "raw_size": 7634
         }
       ],
       "metadata": {},
@@ -4644,11 +4645,11 @@
       "license_summary": "MIT",
       "license_expression": "MIT",
       "linkage": "python_import",
-      "source_kind": "site-packages",
+      "source_kind": "wheelhouse",
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "57c53b3c668e2f361ab0d9b433d556d546c4b3e52593c709f46534fc6daeddab",
+      "artifact_sha256": "40f4b503d045fef2cad3112e9eddba149daf70e16372dfd34d89a57935b7c099",
       "artifact_path": "runtime/Lib/site-packages/wheel-0.48.0.dist-info/INSTALLER; runtime/Lib/site-packages/wheel-0.48.0.dist-info/METADATA; runtime/Lib/site-packages/wheel-0.48.0.dist-info/RECORD; runtime/Lib/site-packages/wheel-0.48.0.dist-info/REQUESTED; runtime/Lib/site-packages/wheel-0.48.0.dist-info/WHEEL; runtime/Lib/site-packages/wheel-0.48.0.dist-info/entry_points.txt; runtime/Lib/site-packages/wheel-0.48.0.dist-info/licenses/LICENSE.txt; runtime/Lib/site-packages/wheel/__init__.py",
       "obligation_class": "permissive",
       "redistributable": true,
@@ -4656,8 +4657,8 @@
       "legal_documents": [
         {
           "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
-          "display_name": "LICENSE_1txt",
-          "source_path": "wheel-0.48.0/LICENSE_1txt",
+          "display_name": "LICENSE.txt",
+          "source_path": "wheel-0.48.0/LICENSE.txt",
           "raw_size": 1107
         }
       ],
@@ -4668,7 +4669,7 @@
       "id": "yt-dlp",
       "name": "yt-dlp",
       "normalized_name": "yt-dlp",
-      "version": "2026.10.26",
+      "version": "2026.11.23",
       "license_summary": "Unlicense",
       "license_expression": "Unlicense",
       "linkage": "separate_program",
@@ -4676,7 +4677,7 @@
       "bundled": true,
       "optional_runtime": false,
       "provider": "",
-      "artifact_sha256": "87bd41157787673d529caf231c74bd6eaa8aed29cab81f33fc12e8e761ab920b",
+      "artifact_sha256": "e37073c52fa5161b9d26bba5c8567377d2d424feec7990f59cddf537319c5b03",
       "artifact_path": "Tools/yt-dlp/bin/yt-dlp.exe",
       "obligation_class": "permissive",
       "redistributable": true,

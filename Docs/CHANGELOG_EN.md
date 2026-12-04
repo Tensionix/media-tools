@@ -4,12 +4,19 @@
 
 **Contents**
 
+- [3.3.0 — 4 December 2026](#330--4-december-2026)
 - [3.2.2 — 29 October 2026](#322--29-october-2026)
 - [3.2.1 — 23 October 2026](#321--23-october-2026)
 - [3.1.2 — 22 October 2026](#312--22-october-2026)
 - [3.1.1 — 21 October 2026](#311--21-october-2026)
 - [3.1.0 — 18 October 2026](#310--18-october-2026)
 - [3.0.0 — 15 October 2026](#300--15-october-2026)
+
+## 3.3.0 — 4 December 2026
+
+The project skill adds an action tree with settings, path pickers, and reorderable steps. A chain passes
+results between program operations. Split a folder of videos and extract audio from every part, or apply
+a LUT and encode to MP4.
 
 ## 3.2.2 — 29 October 2026
 

@@ -103,9 +103,13 @@ public partial class App : Application
         Resources["ListOpacity"] = 1.0;
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Before the window: an error in its own constructor is written down too.
-            Core.Guard.Install();
-            desktop.MainWindow = new MainWindow();
+            if (Program.Picker is { } picker) picker.Open(desktop);
+            else
+            {
+                // Before the window: an error in its own constructor is written down too.
+                Core.Guard.Install();
+                desktop.MainWindow = new MainWindow();
+            }
         }
         base.OnFrameworkInitializationCompleted();
     }

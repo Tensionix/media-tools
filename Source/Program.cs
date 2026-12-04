@@ -15,6 +15,20 @@ class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.Length > 0 && Is(args[0], "--pick-path"))
+        {
+            if (args.Length != 5 || !Core.PathPicker.Supports(args[1]) ||
+                !Path.IsPathFullyQualified(args[3]) || !Is(Path.GetExtension(args[3]), ".json") ||
+                args[4] is not ("ru" or "en"))
+                return 2;
+
+            // A picker owns no window settings and can coexist with the main window.
+            Core.Lang.Set(args[4]);
+            Picker = new Core.PathPicker(args[1], args[2], args[3]);
+            try { return BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>()); }
+            catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+        }
+
         bool selfTest = false;
         for (int i = 0; i < args.Length; i++)
         {
@@ -70,6 +84,8 @@ class Program
     }
 
     static bool Is(string arg, string word) => string.Equals(arg, word, StringComparison.OrdinalIgnoreCase);
+
+    internal static Core.PathPicker? Picker { get; private set; }
 
     /// <summary>
     /// AUDION_WALK=1: the built window is walked by UI Automation (Source\Tools\release-walk.ps1).

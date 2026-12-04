@@ -1,6 +1,6 @@
 ---
 name: audion-media-tools
-description: Process video and sound with Audion Media Tools - transcode for an archive, for editing (ProRes, DNxHR), for storage or for delivery (x264, HEVC 10-bit, SVT-AV1, on the CPU or a GPU), repackage into another container without re-encoding, extract sound, convert it inside a video or as sound files (WAV, FLAC, ALAC, AAC, MP3, Opus, loudness to LUFS), cut a camera file without loss (keep a piece, cut a piece out, split), conform or varispeed a frame rate to 23.976, apply a LUT with a gamma before it or tone-map HDR to SDR, download a video or its sound by a link (yt-dlp), and tell what the files of a folder are (ffprobe). Run its operations through the console command media_cli.cmd and read their outcome. Use when asked to transcode, re-encode, convert or compress a video, make editing proxies, remux or change a container, extract or convert audio, normalise loudness, trim or cut a video, change its frame rate, grade it with a LUT, convert HDR to SDR, download from YouTube or another site, inspect media files, or to change and check the program itself.
+description: Process video and audio with the portable Audion Media Tools program. Use for timecode trims, splitting into parts, extracting or converting audio, encoding, remuxing, subtitles, frame rate, batch LUT application, downloads by URL, media inspection, or a chain of these operations. Show the action tree when a person wants to browse or configure the tool. Run concrete requests through media_cli.cmd and verify their results.
 ---
 
 # Audion Media Tools
@@ -15,6 +15,68 @@ drive. Why things are as they are is in `MEMORY.md`; the rules of the workshop a
 `Docs\USER_GUIDE_RU.md` / `_EN.md`, the command line `Docs\CLI_RU.md` / `_EN.md`. Every operation with every field,
 choice and preset is in `Docs\OPERATIONS_EN.md`, every wrapper of `Scripts\` in `Docs\SCRIPTS_EN.md` - both are made from
 the data of the program (`media_cli.cmd map --docs`).
+
+## Choose actions in chat
+
+- If the person names the action, essential settings and paths, use them and do the work. If a value changes the result
+  materially, ask for that value. Open the tree for an overview or to configure a chain. Never process a file merely
+  because the tree or a settings dialog was opened.
+- Render from the installed program. The tree loads operations, choices and presets from the current `describe` every
+  time. It uses the file or folder typed or picked at the top. Blank paths use the program's `input` and `output`.
+  The Video, Audio and Link selector filters the tree. Steps already selected stay in the chain when the filter changes.
+- In Codex with Visualize, render into the current chat's visualization directory, then use its inline visualization
+  reference. In a text-only host, give the relevant sections as a tree, with ⚡ for direct media inspection. Present the
+  settings of a selected action using its live choices. Use the person's language and collect only the missing choices.
+
+~~~text
+runtime\python.exe -B -X utf8 Skill\action_tree.py render --out ABSOLUTE_WIDGET.html
+runtime\python.exe -B -X utf8 Skill\action_tree.py render --state STATE.json --out ABSOLUTE_WIDGET.html
+runtime\python.exe -B -X utf8 Skill\action_tree.py render --state STATE.json --pick-path source-folder --out ABSOLUTE_WIDGET.html
+runtime\python.exe -B -X utf8 Skill\action_tree.py run --plan PLAN.json
+~~~
+
+The renderer defaults to Russian. Use `--language en` when it fits the conversation. Use `--source` and `--target` to
+prefill paths already given. For a picker follow-up, save the supplied `state` JSON as UTF-8, take the requested mode
+(`source-file`, `source-folder`, `target-folder` or `lut-file`), and render the returned state to the chat. A cancellation
+keeps the existing value. Keep the current step, order and settings. Pass paths and JSON as arguments or files.
+
+## Run a chain
+
+On a run follow-up, save the plan exactly as JSON and use `Skill\action_tree.py run`. A text-only chain can use the same
+schema. `action` is the tree's section and mode joined by `/`. A mode with no selector uses its operation ID, such as
+`color/grading_run`. The runner validates the plan against the current catalog. It keeps outputs from each producing
+step in a new run folder under the chosen destination. The next step receives only media from the previous producing
+step. Read-only inspection leaves the chain's input in place. Failed steps stop the chain and keep completed files.
+Read `chain-result.json` for the outcome and paths. Use each run receipt and `ffprobe` to verify results where needed.
+
+Example for a folder of videos to split into parts of 89 minutes and extract the first audio track from each part.
+Use the person's duration and audio format when supplied.
+
+~~~json
+{
+  "schema": "audion-media-tools-chain/v1",
+  "source": "D:/Media/Footage",
+  "target": "D:/Media/Results",
+  "only": "video",
+  "steps": [
+    {"action": "cut/split", "parameters": {"trim_split_mode": "duration", "trim_split_duration": "89"}},
+    {"action": "audio/extract", "parameters": {"audio_profile": "copy_auto", "audio_stream_mode": "first"}}
+  ]
+}
+~~~
+
+- **Keep or remove a clip.** Use `cut/keep` or `cut/cut` with `trim_start` and `trim_end`, written as wall-clock times or
+  seconds. Keeping supports a single boundary. Multiple ranges can use `trim_rows`. For a single file, the equivalent
+  is `media_cli.cmd run --operation trim_run --source FILE --set trim_action=keep --set trim_start=00:01:02,500 --set trim_end=00:02:00`.
+  Video stream copy snaps to keyframes and packet boundaries. Read the actual times before promising a frame-accurate
+  cut. The sound-only operation has an exact sample mode.
+- **Split a folder.** The chain runner passes each eligible file individually to the existing trim operation. A plain
+  `trim_run` with a folder picks only one file. Video joints can differ from the requested time. The final part holds
+  the remainder. Use `only` as `video` or `audio` to restrict the initial files when the person requests that scope.
+- **Batch LUT.** Use `color/grading_run` with `lut_file` set to the supplied file. For MP4 x264, 8 bit, 4:2:2, set
+  `grading_profile=lut_x264`, `target_codecs=["x264"]`, `encode_backend=cpu`, `output_container=mp4` and `pix_fmt=yuv422p`.
+  The same stage applies the LUT and encodes. Verify the video stream as `h264` and `yuv422p`. The tree offers file,
+  preset, codec, container and pixel-format choices. Use the desktop color tools for visual grading and preview.
 
 ## The folders
 

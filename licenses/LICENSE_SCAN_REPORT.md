@@ -1,7 +1,7 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Media Tools** (`audion-media-tools`)
-- Run: `20261029T012305Z_audion-media-tools_227a5a63`
+- Run: `20261204T033544Z_audion-media-tools_85e6f0ae`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **PASS**
@@ -17,7 +17,7 @@ No issues detected.
 
 | Component | Change | Old | New |
 |---|---|---:|---:|
-| 7-Zip | `UNCHANGED` | 26.5.0 | 26.5.0 |
+| 7-Zip | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.6.0 | 26.6.0 |
 | Audion launcher | `UNCHANGED` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
@@ -34,10 +34,10 @@ No issues detected.
 | Avalonia.X11 | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | build | `UNCHANGED` | 1.6.1 | 1.6.1 |
 | cineraw | `UNCHANGED` | present-in-release | present-in-release |
-| click | `UNCHANGED` | 8.5.0 | 8.5.0 |
+| click | `UNCHANGED` | 8.5.1 | 8.5.1 |
 | colorama | `UNCHANGED` | 0.4.6 | 0.4.6 |
 | Deno | `UNCHANGED` | 2.9.8 | 2.9.8 |
-| FFmpeg | `UNCHANGED` | 9.0.2-full_build-www.gyan.dev | 9.0.2-full_build-www.gyan.dev |
+| FFmpeg | `UNCHANGED` | 9.1-full_build-www.gyan.dev | 9.1-full_build-www.gyan.dev |
 | fzf | `UNCHANGED` | bundled | bundled |
 | HarfBuzzSharp | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
 | HarfBuzzSharp.NativeAssets.Win32 | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
@@ -59,7 +59,7 @@ No issues detected.
 | Microsoft.Management.Infrastructure | `UNCHANGED` | 3.0.0 | 3.0.0 |
 | Microsoft.Management.Infrastructure.CimCmdlets | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.Management.Infrastructure.Runtime.Win | `UNCHANGED` | 3.0.0 | 3.0.0 |
-| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.14 | 10.0.14 |
+| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.15 | 10.0.15 |
 | Microsoft.PowerShell.Commands.Diagnostics | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.PowerShell.Commands.Management | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.PowerShell.Commands.Utility | `UNCHANGED` | 7.6.7 | 7.6.7 |
@@ -75,17 +75,17 @@ No issues detected.
 | Microsoft.Windows.Compatibility | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | Microsoft.WSMan.Management | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.WSMan.Runtime | `UNCHANGED` | 7.6.7 | 7.6.7 |
-| mpv | `UNCHANGED` | mpv v0.41.0-1227-ge471496c5 | mpv v0.41.0-1227-ge471496c5 |
+| mpv | `UNCHANGED` | mpv v0.42.0-248-g97f1d5071 | mpv v0.42.0-248-g97f1d5071 |
 | Newtonsoft.Json | `UNCHANGED` | 13.0.4 | 13.0.4 |
-| packaging | `UNCHANGED` | 26.3 | 26.3 |
-| pip | `UNCHANGED` | 26.2.2 | 26.2.2 |
-| pip-tools | `UNCHANGED` | 7.6.2 | 7.6.2 |
+| packaging | `UNCHANGED` | 26.4 | 26.4 |
+| pip | `UNCHANGED` | 26.3 | 26.3 |
+| pip-tools | `UNCHANGED` | 7.7.0 | 7.7.0 |
 | pluggy | `UNCHANGED` | 1.7.0 | 1.7.0 |
 | Pygments | `UNCHANGED` | 2.21.0 | 2.21.0 |
 | pyproject_hooks | `UNCHANGED` | 1.3.3 | 1.3.3 |
 | pytest | `UNCHANGED` | 9.2.0 | 9.2.0 |
 | Python Embedded | `UNCHANGED` | 3.12.x | 3.12.x |
-| PyYAML | `UNCHANGED` | 6.0.3 | 6.0.3 |
+| PyYAML | `UNCHANGED` | 6.0.4 | 6.0.4 |
 | runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
 | runtime.win-x64.runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
 | setuptools | `UNCHANGED` | 84.2.1 | 84.2.1 |
@@ -127,7 +127,7 @@ No issues detected.
 | System.Windows.Extensions | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | Tmds.DBus.Protocol | `UNCHANGED` | 0.94.1 | 0.94.1 |
 | wheel | `UNCHANGED` | 0.48.0 | 0.48.0 |
-| yt-dlp | `UNCHANGED` | 2026.10.26 | 2026.10.26 |
+| yt-dlp | `UNCHANGED` | 2026.11.23 | 2026.11.23 |
 
 ## Licence rules
 
