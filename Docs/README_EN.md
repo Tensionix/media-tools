@@ -18,6 +18,7 @@
   - [Seventeen FFmpeg quirks — all compensated](#seventeen-ffmpeg-quirks--all-compensated)
 - [Principles](#principles)
 - [What Is Inside](#what-is-inside)
+- [Working with an agent](#working-with-an-agent)
 - [Next](#next)
 - [Technical Reference](#technical-reference)
   - [Running](#running)
@@ -288,6 +289,10 @@ The ribbon of the window, each section with its modes:
 DETAILS tells what the files of the Source are (ffprobe). SERVICE holds the checks
 and the installers: inventory, self-test, profile check, hardware capabilities,
 the preset test matrix, installing 7-Zip, FFmpeg, yt-dlp and mpv.
+
+## Working with an agent
+
+Ask the agent for the action tree. Enter a file, folder or link. Choose an input type, then an example or individual actions. Each step receives the previous result. Check the order and settings before starting the chain.
 
 ## Next
 

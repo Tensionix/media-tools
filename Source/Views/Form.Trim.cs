@@ -135,10 +135,10 @@ public sealed partial class Form
         return line;
     }
 
-    async Task ShowProbe(Control from)
+    async Task ShowProbe(Control from, string command = "probe")
     {
         if (TopLevel.GetTopLevel(from) is not Window owner) return;
-        var probe = _values.Ask("probe");
+        var probe = _values.Ask(command);
         if (probe is not { } table || !table.TryGetProperty("ok", out var ok) || ok.ValueKind != JsonValueKind.True)
         {
             var why = probe is { } said && said.TryGetProperty("error", out var error) ? error.GetString() ?? "" : "";

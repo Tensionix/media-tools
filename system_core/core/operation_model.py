@@ -925,6 +925,7 @@ def window_node(node: Any) -> dict[str, Any]:
         "id": node.id, "title": node.title, "title_ru": node.title_ru,
         "description": node.description, "description_ru": node.description_ru,
         "kind": node.kind, "runs": bool(node.service), "fields": [window_field(field) for field in form_fields(node)],
+        **({"file_settings": node.file_settings} if getattr(node, "file_settings", {}) else {}),
     }
 
 

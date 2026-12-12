@@ -152,6 +152,7 @@ PURE_AUDIO_EXTENSIONS = {
 }
 
 MEDIA_EXTENSIONS = VIDEO_CONTAINER_EXTENSIONS | PURE_AUDIO_EXTENSIONS
+ENCODE_SOURCE_EXTENSIONS = {"mp4", "mov", "mkv", "mxf", "avi", "webm", "mts", "m2ts"}
 
 # FFmpeg output that means "this machine has no such hardware", not "the project is broken".
 # Hardware smoke tests and the preset matrix must classify these as MISS.
@@ -2176,13 +2177,16 @@ def preset_test_matrix(context: JobContext) -> dict[str, object]:
     return {"ok": counts["FAIL"] == 0, "summary": counts, "items": rows, **reports}
 
 
-def _probe_media_json(root: Path, source: Path) -> dict[str, Any]:
+def _probe_media_json(root: Path, source: Path, *, display: bool = False) -> dict[str, Any]:
+    entries = "format=duration,bit_rate:stream=index,codec_type,codec_name,codec_tag_string,profile,width,height,r_frame_rate,avg_frame_rate,field_order,pix_fmt,color_space,color_transfer,color_primaries,sample_fmt,sample_rate,channels,channel_layout,bits_per_sample,bits_per_raw_sample,bit_rate:stream_tags=language,title"
+    if display:
+        entries += ",rotate:format=format_name:stream_side_data=rotation"
     command = [
         _ffprobe(root),
         "-v",
         "error",
         "-show_entries",
-        "format=duration,bit_rate:stream=index,codec_type,codec_name,codec_tag_string,profile,width,height,r_frame_rate,avg_frame_rate,field_order,pix_fmt,color_space,color_transfer,color_primaries,sample_fmt,sample_rate,channels,channel_layout,bits_per_sample,bits_per_raw_sample,bit_rate:stream_tags=language,title",
+        entries,
         "-of",
         "json",
         str(source),
@@ -2742,8 +2746,8 @@ def encode_targets(context: JobContext) -> dict[str, object]:
     root = context.paths.root
     source_dir = cached_source_path(root)
     output_dir = cached_output_path(root)
-    extensions = _normalize_extensions(_as_list(params.get("input_formats"))) or {"mp4", "mov", "mkv", "mxf", "avi", "webm", "mts", "m2ts"}
-    files = _media_files(source_dir, extensions)
+    extensions = _normalize_extensions(_as_list(params.get("input_formats"))) or ENCODE_SOURCE_EXTENSIONS
+    files = _batch_files(context, source_dir, extensions)
     if _as_bool(params.get("limit_first_file"), False):
         files = files[:1]
     files, camera_raw_failed = _without_camera_raw(context, files, source_dir, "encode_targets")
@@ -2835,11 +2839,12 @@ def encode_targets(context: JobContext) -> dict[str, object]:
             "failed": camera_raw_failed, "targets": targets, "dry_run": dry_run}
 
 
-def _audio_stream_rows(root: Path, source: Path) -> list[dict[str, Any]]:
-    try:
-        data = _probe_media_json(root, source)
-    except Exception:
-        return []
+def _audio_stream_rows(root: Path, source: Path, *, data: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    if data is None:
+        try:
+            data = _probe_media_json(root, source)
+        except Exception:
+            return []
     rows: list[dict[str, Any]] = []
     audio_index = 0
     for stream in data.get("streams", []):
@@ -3117,6 +3122,18 @@ def _audio_in_video_process(
     return {"processed": processed, "skipped": skipped, "files": len(files), "task": "audio_in_video", "dry_run": dry_run, "audio_items": report_rows, **audio_report}
 
 
+def _audio_source_extensions(params: dict[str, Any]) -> set[str]:
+    raw = _as_list(params.get("input_formats"))
+    if raw:
+        return _normalize_extensions(raw)
+    return set(PURE_AUDIO_EXTENSIONS if _audio_workflow(params) == "audio_files" else VIDEO_CONTAINER_EXTENSIONS)
+
+
+def _batch_files(context: JobContext, source: Path, extensions: set[str]) -> list[Path]:
+    selected = getattr(context, "source_selection", None)
+    return list(selected) if selected is not None else _media_files(source, extensions)
+
+
 def audio_process(context: JobContext) -> dict[str, object]:
     params = dict(context.operation.parameters)
     root = context.paths.root
@@ -3124,14 +3141,7 @@ def audio_process(context: JobContext) -> dict[str, object]:
     workflow = _audio_workflow(params)
     output_dir = cached_output_path(root)
     operation_folder = "AudioInVideo" if workflow == "in_video" else _operation_output_folder(context, "Audio")
-    raw_extensions = _as_list(params.get("input_formats"))
-    if raw_extensions:
-        extensions = _normalize_extensions(raw_extensions)
-    elif workflow == "audio_files":
-        extensions = set(PURE_AUDIO_EXTENSIONS)
-    else:
-        extensions = set(VIDEO_CONTAINER_EXTENSIONS)
-    files = _media_files(source_dir, extensions)
+    files = _batch_files(context, source_dir, _audio_source_extensions(params))
     if _as_bool(params.get("limit_first_file"), False):
         files = files[:1]
     if not files:
@@ -3632,7 +3642,7 @@ def remux_media(context: JobContext) -> dict[str, object]:
             f"Orientation: {REMUX_ORIENTATIONS[orientation][1]}. Written into the container - "
             "the pixels are copied untouched, and an editor turns the picture on playback."
         )
-    files = _media_files(source_dir, _remux_candidate_extensions(stream_mode))
+    files = _batch_files(context, source_dir, _remux_candidate_extensions(stream_mode))
     files, camera_raw_failed = _without_camera_raw(context, files, source_dir, "remux_media")
     if camera_raw_failed and not files:
         return {"files": 0, "failed": camera_raw_failed}
@@ -3939,8 +3949,8 @@ def fps_convert(context: JobContext) -> dict[str, object]:
     root = context.paths.root
     source_dir = cached_source_path(root)
     output_dir = cached_output_path(root)
-    extensions = _normalize_extensions(_as_list(params.get("input_formats"))) or {"mp4", "mov", "mkv", "mxf", "avi", "webm", "mts", "m2ts"}
-    files = _media_files(source_dir, extensions)
+    extensions = _normalize_extensions(_as_list(params.get("input_formats"))) or ENCODE_SOURCE_EXTENSIONS
+    files = _batch_files(context, source_dir, extensions)
     files, camera_raw_failed = _without_camera_raw(context, files, source_dir, "fps_convert")
     if camera_raw_failed and not files:
         return {"files": 0, "failed": camera_raw_failed}
@@ -4077,8 +4087,8 @@ def run_color_grade(context: JobContext) -> dict[str, object]:
     output_dir = cached_output_path(root)
     script = str(params.get("script_preset", "ff-grade-lut-only-x264.cmd")).strip() or "ff-grade-lut-only-x264.cmd"
     profile = script_profile(root, script)
-    extensions = _normalize_extensions(_as_list(params.get("input_formats"))) or {"mp4", "mov", "mkv", "mxf", "avi", "webm", "mts", "m2ts"}
-    files = _media_files(source_dir, extensions)
+    extensions = _normalize_extensions(_as_list(params.get("input_formats"))) or ENCODE_SOURCE_EXTENSIONS
+    files = _batch_files(context, source_dir, extensions)
     if _as_bool(params.get("limit_first_file"), False):
         files = files[:1]
     files, camera_raw_failed = _without_camera_raw(context, files, source_dir, "run_color_grade")
@@ -6767,6 +6777,33 @@ def _trim_media_run(context: JobContext) -> dict[str, object]:
 #
 # What ffprobe knows of the take chosen in CUT, asked by the button beside its
 # name. The points themselves are found in mpv, which the window drives.
+
+
+def batch_file_probe(root: Path, source: Path) -> dict[str, Any]:
+    """Details for a file picked in a batch, with the audio indices used by the form."""
+    try:
+        data = _probe_media_json(root, source, display=True)
+    except Exception as error:
+        return {"ok": False, "error": str(error)}
+    video = _stream(data, "video")
+    tags = video.get("tags") or {}
+    rotation = next((item["rotation"] for item in video.get("side_data_list") or []
+                     if isinstance(item, dict) and "rotation" in item), tags.get("rotate", 0))
+    containers = str((data.get("format") or {}).get("format_name") or "").split(",")
+    extension = source.suffix.lstrip(".").lower()
+    container = extension if extension in containers else containers[0] or extension
+    rows = [{"field": "Container", "field_ru": "Контейнер", "value": container.upper()}]
+    if video:
+        rows.extend([
+            {"field": "Video", "field_ru": "Видео",
+             "value": f"{video.get('codec_name', '-')} · {video.get('width', '-')} × {video.get('height', '-')}"},
+            {"field": "Rotation metadata", "field_ru": "Поворот в метаданных", "value": f"{rotation}°"},
+        ])
+    for stream in _audio_stream_rows(root, source, data=data):
+        label = f"a{stream['audio_index']}"
+        summary = " · ".join(part for part in (_audio_stream_summary(stream), stream["title"]) if part)
+        rows.append({"field": f"Audio {label}", "field_ru": f"Звук {label}", "value": summary})
+    return {"ok": True, "file": source.name, "rows": rows}
 
 
 def _trim_preview_source(root: Path, file_name: str) -> Path | None:

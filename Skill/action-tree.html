@@ -2,17 +2,17 @@
   <style>
     #audion-media-tools-tree {
       color-scheme: light dark;
-      --mt-bg: light-dark(#f3f5f8, #12161e);
-      --mt-panel: light-dark(#fff, #191f29);
-      --mt-raised: light-dark(#f0f3f8, #222b39);
+      --mt-bg: light-dark(#f3f5f8, #20242b);
+      --mt-panel: light-dark(#fff, #191b20);
+      --mt-raised: light-dark(#f0f3f8, #262b33);
       --mt-field: light-dark(#fff, #161c26);
-      --mt-line: light-dark(#dbe2eb, #343f50);
+      --mt-line: light-dark(#dbe2eb, #373c45);
       --mt-control: light-dark(#78869a, #74839a);
       --mt-ink: light-dark(#162232, #edf2f9);
-      --mt-muted: light-dark(#4e5d70, #adb9ca);
-      --mt-accent: light-dark(#245eaa, #92c9ff);
+      --mt-muted: light-dark(#4e5d70, #b2bdcd);
+      --mt-accent: light-dark(#005f98, #86ceff);
       --mt-on-accent: light-dark(#fff, #0f2337);
-      --mt-selected: light-dark(#e7f0ff, #253c55);
+      --mt-selected: light-dark(#e7f0ff, #18374b);
       --mt-quick: light-dark(#82530a, #f8cb79);
       --mt-error: light-dark(#9e3525, #ffad89);
       color: var(--mt-ink);
@@ -114,11 +114,26 @@
       #audion-media-tools-tree :is(.mt-icon-button,.mt-route button) { min-width: 44px; }
       #audion-media-tools-tree :is(input:not([type=checkbox]),select,textarea) { font-size: 16px; }
     }
+
+    #audion-media-tools-tree .au-guide {min-width:0; color:var(--mt-ink); font-size:14px; line-height:1.45}
+    #audion-media-tools-tree .au-guide summary {font-weight:600; color:var(--mt-accent); font-size:13px; cursor:pointer; padding:4px 0}
+    #audion-media-tools-tree .au-guide[open] summary {color:var(--mt-ink); font-size:16px}
+    #audion-media-tools-tree .au-guide p {color:var(--mt-muted); margin:6px 0 12px}
+    #audion-media-tools-tree .au-guide .au-tip {display:flex; align-items:flex-start; gap:9px; margin-top:9px; overflow-wrap:anywhere}
+    #audion-media-tools-tree .au-tip svg {width:16px; height:16px; color:var(--mt-accent); flex:none; margin-top:2px}
+    #audion-media-tools-tree .au-tip b {font-weight:600}
+    #audion-media-tools-tree .au-examples {display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+    #audion-media-tools-tree .au-examples button {font-size:13px; padding:7px 9px; border-radius:8px; border:1px solid var(--mt-line); background:var(--mt-panel); color:var(--mt-ink)}
+    #audion-media-tools-tree .au-examples button:hover {color:var(--mt-accent);border-color:currentColor}
+    @media(pointer:coarse) { #audion-media-tools-tree .au-guide summary {min-height:44px} }
+
+    #audion-media-tools-tree .mt-header h2 {font-size:18px;margin-top:0}
+    #audion-media-tools-tree .mt-flow:has(.mt-steps:empty) > :is(.mt-caption,.mt-steps) {display:none}
+    @media (max-width:555px){#audion-media-tools-tree .mt-flow {grid-row:1}}
   </style>
   <div class="mt-shell">
     <header class="mt-header">
-      <p class="mt-brand">Audion Media Tools</p>
-      <h2 data-text="heading"></h2>
+      <h2>Audion Media Tools</h2>
       <div class="mt-routes">
         <div class="mt-route-label">
           <label class="mt-caption" for="mt-source" data-text="source"></label>
@@ -146,6 +161,7 @@
         <ul class="mt-sections"></ul>
       </nav>
       <section class="mt-flow">
+        <details class="au-guide" open><summary class="cursor-interaction"></summary><p data-text="about"></p></details>
         <p class="mt-caption" data-text="chain"></p>
         <ol class="mt-steps"></ol>
         <div class="mt-content"></div>
@@ -167,14 +183,16 @@
       const schema = "audion-media-tools-chain/v1";
       const ru = language === "ru";
       const terms = {
-        heading: ["What should we do with the files?", "Что сделать с файлами?"],
+        heading: ["Video and audio", "Обработка видео и звука"],
+        help: ["How it works", "Как работать"],
+        about: ["Trim clips, extract audio, convert video or download from a link. Combine actions into a single chain.", "Вырезай фрагменты, извлекай звук, меняй формат и скачивай видео по ссылке. Несколько действий можно собрать в цепочку."],
+        examples: ["Examples", "Примеры заданий"],
         source: ["Input file or folder", "Входной файл или папка"],
         target: ["Output folder", "Выходная папка"],
         sourceType: ["What are we processing?", "Что обрабатываем"],
         all: ["Full catalog", "Весь каталог"], video: ["Video", "Видео"], audio: ["Audio", "Аудио"], link: ["Link", "Ссылка"],
         chain: ["Processing chain", "Цепочка обработки"],
         empty: ["Choose an action", "Выбери действие в дереве"],
-        emptyHint: ["Add steps in the order you want to run them. Each step receives the previous result.", "Добавляй шаги в нужном порядке. Каждый шаг получает результат предыдущего."],
         exampleSplit: ["Split and extract audio", "Нарезка + аудио"],
         exampleLut: ["LUT → MP4 4:2:2", "LUT → MP4 4:2:2"],
         back: ["← Back to the tree", "← К дереву"], accept: ["Accept", "Принять"],
@@ -520,15 +538,49 @@
         }
         return '<div class="mt-field"><label class="mt-legend" for="' + fieldId(id) + '">' + html(label) + '</label>' + input + hint + '</div>';
       }
+      const guide = root.querySelector(".au-guide");
+      const tips = ru ? [
+        ["Укажи источник.", "Вставь путь или ссылку. Пустые поля означают папки input и output программы."],
+        ["Собери цепочку.", "Выбери действие или пример. Каждый шаг получает результат предыдущего."],
+        ["Проверь задание.", "Настрой шаги, проверь их порядок и передай цепочку агенту."]
+      ] : [
+        ["Choose a source.", "Enter a path or link. Blank paths use the program’s input and output folders."],
+        ["Build a chain.", "Choose an action or example. Each step receives the previous result."],
+        ["Review the plan.", "Check settings and step order before sending the chain to the agent."]
+      ];
+      tips.forEach(([label, note], index) => {
+        const line = document.createElement("div");
+        line.className = "au-tip";
+        line.innerHTML = icon(["folder-input","list-plus","message-square-text"][index])
+          + "<span><b>" + html(label) + "</b> " + html(note) + "</span>";
+        guide.append(line);
+      });
       function drawContent() {
+        const empty = !state.steps.length;
+        if (guide.dataset.empty !== String(empty)) {
+          guide.open = empty;
+          guide.dataset.empty = String(empty);
+          guide.querySelector("summary").textContent = tr(empty ? "heading" : "help");
+        }
         const step = activeStep();
         shell.toggleAttribute("data-editing", Boolean(step));
         if (!step) {
-          content.innerHTML = state.steps.length ? "" : '<div class="mt-empty"><h3>' + html(tr("empty"))
-            + '</h3><p class="mt-hint">' + html(tr("emptyHint")) + '</p><div class="mt-buttons">'
-            + (actions.has("cut/split") && actions.has("audio/extract") ? '<button class="mt-choice cursor-interaction" type="button" data-example="split">' + html(tr("exampleSplit")) + '</button>' : "")
-            + (actions.has("color/grading_run") ? '<button class="mt-choice cursor-interaction" type="button" data-example="lut">' + html(tr("exampleLut")) + '</button>' : "")
-            + '</div></div>';
+          const buttons = [];
+          const video = ["all", "video"].includes(state.sourceType);
+          if (video && actions.has("cut/split") && actions.has("audio/extract")) {
+            buttons.push('<button class="cursor-interaction" type="button" data-example="split">' + html(tr("exampleSplit")) + '</button>');
+          }
+          if (video && actions.has("color/grading_run")) {
+            buttons.push('<button class="cursor-interaction" type="button" data-example="lut">' + html(tr("exampleLut")) + '</button>');
+          }
+          for (const id of ["audio/extract", "audio/audio_files", "download/best_mp4"]) {
+            const item = actions.get(id);
+            if (!item || (state.sourceType !== "all" && !item.accepts.includes(state.sourceType))) continue;
+            if (state.sourceType === "all" && id !== "audio/extract") continue;
+            buttons.push('<button class="cursor-interaction" type="button" data-action="' + html(id) + '">' + html(item.label) + '</button>');
+          }
+          content.innerHTML = empty && buttons.length ? '<p class="mt-caption">' + html(tr("examples")) +
+            '</p><div class="au-examples">' + buttons.join("") + '</div>' : "";
           return;
         }
         const action = actions.get(step.action);
@@ -718,7 +770,7 @@
         }
       });
       root.addEventListener("toggle", event => {
-        if (event.target.tagName !== "DETAILS" || !event.target.isConnected || !activeStep()) return;
+        if (event.target === guide || event.target.tagName !== "DETAILS" || !event.target.isConnected || !activeStep()) return;
         const advanced = event.target.open;
         if (state.advanced !== advanced) { state.advanced = advanced; save(); }
       }, true);

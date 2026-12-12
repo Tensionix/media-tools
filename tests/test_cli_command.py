@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -107,6 +108,24 @@ def test_a_run_is_told_as_service_lines_and_writes_its_result(clip: Path, tmp_pa
     assert not any(line.startswith("[PROGRESS]") for line in done.stdout.splitlines())
     assert list((tmp_path / "out").rglob("clip.mkv"))
     assert json.loads(result.read_text(encoding="utf-8"))["outcome"] == "done"
+
+
+def test_individual_audio_outputs_in_one_run(clip: Path, tmp_path: Path) -> None:
+    source, target = tmp_path / "in", tmp_path / "out"
+    (source / "nested").mkdir(parents=True)
+    shutil.copyfile(clip / "clip.mov", source / "a.mov")
+    shutil.copyfile(clip / "clip.mov", source / "nested" / "b.mov")
+    plan = tmp_path / "individual.json"
+    plan.write_text(json.dumps({"nested/b.mov": {"audio_format": "flac"}}), encoding="utf-8")
+    done = run("run", "--operation", "audio_run", "--source", str(source), "--target", str(target),
+               "--set", "audio_format=wav", "--file-params", str(plan), "--live")
+    assert done.returncode == 0, done.stdout[-3500:] + done.stderr
+    assert list(target.rglob("a.wav"))
+    assert any(file.parent.name == "nested" for file in target.rglob("b.flac"))
+    lines = told(done.stdout)
+    shares = [line["progress"] for line in lines if "progress" in line]
+    assert shares == sorted(shares) and shares[-1] == 1
+    assert sum("started" in line for line in lines) == 1
 
 
 def test_a_link_of_the_form_is_said(clip: Path, tmp_path: Path) -> None:

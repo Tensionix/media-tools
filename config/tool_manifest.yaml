@@ -1506,6 +1506,11 @@ operation_groups:
       - *dry_run
     children:
       - id: audio_run
+        file_settings:
+          fields: [audio_profile, audio_format, audio_copy_container, audio_sample_rate, audio_bit_depth,
+                   audio_resampler, audio_resync, audio_video_container, audio_stream_mode, audio_stream_index,
+                   audio_language, audio_lufs, audio_lufs_mode, audio_channel_mode, matrix_51, downmix_formula,
+                   audio_bitrate, mp3_lame_preset]
         title: "Run audio"
         title_ru: "Запустить аудио"
         description: "Process audio with the selected preset."
@@ -1585,6 +1590,8 @@ operation_groups:
       - *dry_run
     children:
       - id: archive_run
+        file_settings: &encode_file_settings
+          fields: [target_codecs, output_resolution, output_container, pix_fmt, crf, cq, scan_mode, audio_mode, audio_bitrate]
         title: "Create archive"
         title_ru: "Создать архив"
         description: "Encode selected archive targets."
@@ -1647,6 +1654,7 @@ operation_groups:
       - *dry_run
     children:
       - id: editing_run
+        file_settings: *encode_file_settings
         title: "Create editing files"
         title_ru: "Создать монтажные файлы"
         description: "Encode selected mezzanine targets."
@@ -1772,6 +1780,7 @@ operation_groups:
       - *dry_run
     children:
       - id: storage_run
+        file_settings: *encode_file_settings
         title: "Encode storage files"
         title_ru: "Кодировать хранение"
         description: "Encode selected storage targets."
@@ -1897,6 +1906,7 @@ operation_groups:
       - *dry_run
     children:
       - id: delivery_run
+        file_settings: *encode_file_settings
         title: "Encode delivery files"
         title_ru: "Кодировать публикацию"
         description: "Encode selected delivery targets."
@@ -2056,6 +2066,9 @@ operation_groups:
         group: "run"
     children:
       - id: remux_run
+        file_settings:
+          when: {remux_stream_mode: [video, video_audio]}
+          fields: [remux_stream_mode, remux_target_format, remux_orientation, remux_audio_target_format]
         title: "Run remux"
         title_ru: "Запустить remux"
         description: "Run selected packaging operation."
@@ -2605,6 +2618,8 @@ operation_groups:
       - *dry_run
     children:
       - id: fps_run
+        file_settings:
+          fields: [fps_mode, fps_target, fps_output_profile, fps_audio_pcm_depth, fps_audio_oversample]
         title: "Convert FPS"
         title_ru: "Пересчитать FPS"
         description: "Probe source FPS and render the selected target cadence."
@@ -2706,6 +2721,8 @@ operation_groups:
       - *dry_run
     children:
       - id: grading_run
+        file_settings:
+          fields: [lut_file, pre_gamma]
         title: "Run color"
         title_ru: "Запустить цвет"
         description: "Apply selected color operation with the current overrides."

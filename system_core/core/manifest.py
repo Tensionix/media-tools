@@ -42,6 +42,7 @@ class CommandNode:
     parameters: dict[str, Any] = field(default_factory=dict)
     fields: tuple[dict[str, Any], ...] = ()
     children: tuple["CommandNode", ...] = ()
+    file_settings: dict[str, Any] = field(default_factory=dict)
 
     def display_title(self, language: str) -> str:
         if language == "ru" and self.title_ru:
@@ -135,6 +136,7 @@ def _parse_command_node(
         parameters=parameters,
         fields=fields,
         children=children,
+        file_settings=dict(item.get("file_settings") or {}),
     )
 
 

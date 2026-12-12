@@ -18,6 +18,8 @@ the data of the program (`media_cli.cmd map --docs`).
 
 ## Choose actions in chat
 
+The empty chain shows a short guide and examples for the current input type. The form follows the chat theme. Examples only populate the plan.
+
 - If the person names the action, essential settings and paths, use them and do the work. If a value changes the result
   materially, ask for that value. Open the tree for an overview or to configure a chain. Never process a file merely
   because the tree or a settings dialog was opened.
@@ -41,6 +43,9 @@ prefill paths already given. For a picker follow-up, save the supplied `state` J
 keeps the existing value. Keep the current step, order and settings. Pass paths and JSON as arguments or files.
 
 ## Run a chain
+
+For a single operation with individual settings, `describe` gives its `file_settings` fields and mode conditions.
+Use common `--params` or `--set` and pass a JSON object of source-relative paths and changed fields via `--file-params`.
 
 On a run follow-up, save the plan exactly as JSON and use `Skill\action_tree.py run`. A text-only chain can use the same
 schema. `action` is the tree's section and mode joined by `/`. A mode with no selector uses its operation ID, such as

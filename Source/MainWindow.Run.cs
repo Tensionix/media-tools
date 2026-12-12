@@ -67,17 +67,27 @@ public partial class MainWindow
         Shell.Focus();
 
         string values = "{}";
+        string? fileParams = null;
         var typed = new Dictionary<string, string>();
         if (page is not null && _views.TryGetValue(page.Key, out var view) && view.Opened)
         {
             if (view.Values.Refusal.Length > 0) { SetStatus(view.Values.Refusal); return; }
             values = view.Values.ForDoor();
             typed = view.Values.Typed;
+            if (view.Values.FileScope is not null)
+            {
+                if (view.Values.Ask("batch") is not { } batch) return;
+                var refusal = batch.GetProperty("refusal").GetString() ?? "";
+                if (refusal.Length > 0) { SetStatus(refusal); return; }
+                values = batch.GetProperty("values").GetRawText();
+                var settings = batch.GetProperty("file_params");
+                if (settings.EnumerateObject().Any()) fileParams = settings.GetRawText();
+            }
         }
         var name = page is not null ? PathName(page) : Lang.T(_told.Layout.Details.Contains(node.Id) ? "СВЕДЕНИЯ" : "СЕРВИС") + " → " + node.Name;
         if (dry) name += " → " + Lang.T("КОМАНДА");
         else if (!await MayRun(node, name)) return;
-        Begin(node, _target, values, typed, name, source: _source, dry: dry);
+        Begin(node, _target, values, typed, name, source: _source, dry: dry, fileParams: fileParams);
     }
 
     /// <summary>
@@ -129,17 +139,18 @@ public partial class MainWindow
     /// <summary>The operation of the run going or last ended; null - a command of the command line.</summary>
     Node? _runNode;
 
-    void Begin(Node node, string target, string values, Dictionary<string, string> changed, string? name = null, string source = "", bool dry = false)
+    void Begin(Node node, string target, string values, Dictionary<string, string> changed, string? name = null,
+               string source = "", bool dry = false, string? fileParams = null)
     {
-        Open(name ?? node.Name, "[GUI] " + Door.RunLine(node.Id, source, target, changed, dry), bare: false);
+        Open(name ?? node.Name, "[GUI] " + Door.RunLine(node.Id, source, target, changed, dry, fileParams is not null), bare: false);
         _runNode = node;
-        if (Door.Prepare(values) is { Length: > 0 } trouble)
+        if (Door.Prepare(values, fileParams) is { Length: > 0 } trouble)
         {
             AppendLines(new[] { "[ERR] " + Lang.F("запуск не подготовлен: {0}", trouble) });
             SetStatus("Не запустилось: причина в терминале.");
             return;
         }
-        Go(Door.Run(node.Id, source, target, dry));
+        Go(Door.Run(node.Id, source, target, dry, fileParams is not null));
     }
 
     /// <summary>

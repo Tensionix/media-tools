@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
@@ -16,6 +16,7 @@ import time
 import traceback
 
 from .logging_utils import append_log, timestamp
+from .file_settings import FileGroup, relative_name
 from .manifest import Operation
 from .output_decode import decode_process_bytes
 from .paths import ProjectPaths
@@ -44,6 +45,7 @@ class JobContext:
     unit_share: float | None = None
     # The targets of this run and the source each was claimed for: two sources never share one file.
     claimed: dict[str, str] = field(default_factory=dict)
+    source_selection: list[Path] | None = None
 
     def log(self, message: str) -> None:
         append_log(self.log_file, message)
@@ -716,12 +718,69 @@ def _run_stamp() -> str:
     return datetime.now().strftime("%Y-%m-%d %H-%M-%S-%f")[:-3]
 
 
+def _prepare_file_groups(context: JobContext, groups: list[FileGroup]) -> tuple[list[JobContext], dict[str, Any]]:
+    total = sum(len(group.files) for group in groups)
+    offset = 0
+    contexts = []
+    reports = []
+    for index, group in enumerate(groups, 1):
+        if context.cancelled():
+            raise OperationCancelled()
+        count = len(group.files)
+
+        def progress(value: float, start: int = offset, size: int = count) -> None:
+            context.progress(max(context.told_share, (start + size * value) / total))
+
+        child = replace(
+            context,
+            operation=replace(context.operation, parameters=group.parameters),
+            report_dir=context.report_dir / f"group-{index:03d}",
+            progress_callback=progress,
+            told_share=0.0,
+            unit_share=None,
+            source_selection=group.files,
+        )
+        context.log(f"Settings group {index}/{len(groups)} ({count} file(s))")
+        reports.append(run_preflight(child))
+        contexts.append(child)
+        offset += count
+    return contexts, {
+        "ok": all(report["ok"] for report in reports),
+        "input_files": total,
+        "planned_items": total,
+        "checks": [check for report in reports for check in report["checks"]],
+        "groups": reports,
+    }
+
+
+def _run_file_groups(service, common: JobContext, contexts: list[JobContext]) -> dict[str, Any]:
+    result = {"groups": [], "ok": True, "files": 0, "processed": 0, "failed": 0, "skipped": 0, "refused": 0}
+    for child in contexts:
+        if child.cancelled():
+            return {**result, "cancelled": True}
+        child.report_dir.mkdir(parents=True, exist_ok=True)
+        data = service(child)
+        sources = [relative_name(child.paths.input, file) for file in child.source_selection or []]
+        changes = {key: value for key, value in child.operation.parameters.items()
+                   if value != common.operation.parameters.get(key)}
+        result["groups"].append({"sources": sources, "changes": changes, "result": data})
+        for key in ("files", "processed", "failed", "skipped", "refused"):
+            result[key] += data.get(key, 0)
+        result["ok"] = result["ok"] and data.get("ok", True)
+        if data.get("cancelled") or child.cancelled():
+            return {**result, "cancelled": True}
+        child.progress(1.0)
+    return result
+
+
 def execute_operation(
     paths: ProjectPaths,
     operation: Operation,
     log_callback: LogCallback | None = None,
     progress_callback: ProgressCallback | None = None,
     cancel_callback: CancelCallback | None = None,
+    *,
+    file_groups: list[FileGroup] | None = None,
 ) -> JobResult:
     run_stamp = _run_stamp()
     log_file = paths.logs / f"{run_stamp}_{operation.id}.log"
@@ -737,12 +796,17 @@ def execute_operation(
         if operation.parameters:
             context.log(f"Parameters: {json.dumps(operation.parameters, ensure_ascii=False, sort_keys=True)}")
         context.progress(0.0)
-        preflight = run_preflight(context)
+        if file_groups:
+            contexts, preflight = _prepare_file_groups(context, file_groups)
+        else:
+            contexts = []
+            preflight = run_preflight(context)
         if not bool(preflight.get("ok", True)):
             raise PreflightRefused("Preflight failed: the [PREFLIGHT] lines above say why.")
         folders_before = _folders_under([paths.output, paths.workspace])
         try:
-            result = _load_callable(operation.service)(context)
+            service = _load_callable(operation.service)
+            result = _run_file_groups(service, context, contexts) if contexts else service(context)
         finally:
             # The ProRes RAW masters a service read (services\raw_develop.py) are gone with its run.
             from system_core.services.raw_develop import release_masters

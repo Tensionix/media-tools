@@ -26,6 +26,7 @@ public partial class MainWindow
         public required Form Form;
         public required ScrollViewer Root;
         public required StackPanel Cards;
+        public required ContentControl Scope;
         /// <summary>The button that runs the operation of the page: the one filled button of the window.</summary>
         public Button? Run;
         /// <summary>COMMAND beside RUN: the commands the run would start, said in the journal, nothing run. Null - the operation cannot.</summary>
@@ -72,7 +73,8 @@ public partial class MainWindow
             SetStatus(text);
             if (refused) Toast.Show(this, text);
         };
-        view = new PageView { Page = page, Values = values, Form = form, Root = root, Cards = cards };
+        view = new PageView { Page = page, Values = values, Form = form, Root = root, Cards = cards, Scope = new ContentControl() };
+        values.FileScopeChanged += () => UpdateFileScope(view);
         PageHost.Children.Add(root);
         return _views[page.Key] = view;
     }
@@ -158,8 +160,10 @@ public partial class MainWindow
     /// <summary>"Back to the defaults": the form of the page goes back to how it opens; the encoder and the decoder stay.</summary>
     void ResetPage(PageView view)
     {
+        bool individual = view.Values.EditingFile;
         view.Values.Reset();
-        _settings.Forms.Remove(view.Page.Key);
+        if (individual) Remember(view);
+        else _settings.Forms.Remove(view.Page.Key);
         Outdated(view);
     }
 
@@ -185,12 +189,20 @@ public partial class MainWindow
     /// <summary>The pages whose fields of an unknown kind the journal has named since the start.</summary>
     readonly HashSet<string> _toldUnknown = new();
 
+    static void UpdateFileScope(PageView view)
+    {
+        view.Scope.Content = view.Values.FileScope is { } scope ? view.Form.FileSettingsBar(scope) : null;
+        view.Scope.IsVisible = view.Scope.Content is not null;
+    }
+
     void Build(PageView view, bool whole)
     {
         var page = view.Page;
         view.Form.Forget();
         view.Form.Lazy = !whole;
         view.Cards.Children.Clear();
+        UpdateFileScope(view);
+        view.Cards.Children.Add(view.Scope);
         view.Run = RunButton(page);
         view.Preview = PreviewButton(page);
         // A form without a field in sight says what its run does, where the fields would stand.

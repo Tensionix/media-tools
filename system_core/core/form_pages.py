@@ -33,7 +33,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-from . import operation_model as model
+from . import file_settings, operation_model as model
 from .path_cache import OUTPUT_ENV, SOURCE_ENV
 
 # One value for the whole window: the machine, not the task.
@@ -46,6 +46,10 @@ class Page:
         self.root = root
         self.mode = mode or {}
         self.form = self.fresh()
+        self.files: list[Path] | None = None
+        self.file: Path | None = None
+        self.edit_file = False
+        self.overrides: dict[Path, dict[str, Any]] = {}
         # What the page is when nobody has touched it: what the line of the journal is counted from.
         self.baseline = dict(self.form.values)
 
@@ -58,6 +62,31 @@ class Page:
 
     def mode_field(self) -> str:
         return str(self.mode.get("field") or "")
+
+    def refresh_files(self) -> None:
+        self.files = file_settings.source_files(self.form)
+        if self.file not in self.files:
+            self.file = self.files[0] if self.files else None
+        if self.file is None:
+            self.edit_file = False
+
+    def current_form(self, allowed: set[str]) -> model.Form:
+        if self.edit_file and self.file is not None:
+            return file_settings.with_settings(self.form, self.overrides.get(self.file, {}), allowed)
+        return self.form
+
+    def scope(self) -> dict[str, Any]:
+        if self.files is None:
+            self.refresh_files()
+        files = self.files or []
+        return {
+            "name": file_settings.relative_name(self.form.source, self.file) if self.file else "",
+            "position": files.index(self.file) + 1 if self.file in files else 0,
+            "count": len(files),
+            "individual": self.edit_file,
+            "changed": bool(self.overrides.get(self.file)),
+            "assigned": sum(bool(self.overrides.get(file)) for file in files),
+        }
 
 
 def as_text(value: Any) -> str:
@@ -81,9 +110,12 @@ class Pages:
     # ---- the answers ------------------------------------------------------------------------------
     def state(self, key: str) -> dict[str, Any]:
         page = self.pages[key]
-        form = page.form
+        allowed = file_settings.fields_for(page.form)
+        scope = page.scope() if allowed else None
+        form = page.current_form(allowed)
         fields = model.form_fields(page.node)
-        shown = [field for field in fields if form.visible(field) and model.field_id(field) != page.mode_field()]
+        shown = [field for field in fields if form.visible(field) and
+                 (model.field_id(field) in allowed if page.edit_file else model.field_id(field) != page.mode_field())]
         choices: dict[str, list[list[Any]]] = {}
         presets: dict[str, str] = {}
         pinned: dict[str, list[str]] = {}
@@ -118,10 +150,15 @@ class Pages:
                   for rare in (False, True)
                   for name, block in model.sections([field for field in shown if model.is_advanced(field) == rare])]
         values = {model.field_id(field): form.values.get(model.field_id(field), model.field_default(field)) for field in fields}
-        typed = {name: as_text(value) for name, value in values.items()
+        common = {model.field_id(field): page.form.actual(model.field_id(field)) for field in fields}
+        typed = {name: as_text(value) for name, value in common.items()
                  if name == page.mode_field() or page.baseline.get(name, model.field_default(form.field(name))) != value}
         told = {"page": key, "operation": page.node.id, "values": values, "shown": [model.field_id(field) for field in shown],
                 "blocks": blocks, "choices": choices, "presets": presets, "pinned": pinned, "refusal": form.refusal(self.language), "set": typed}
+        if scope is not None:
+            told["file_scope"] = scope
+            if page.edit_file:
+                told["common"] = common
         # A colour operation: where its gamma before the LUT takes 18% gray, for the swatches under the colour block.
         if any(model.field_id(field) == "script_preset" for field in fields):
             told["gamma"] = model.gamma_preview(values, page.root)
@@ -133,6 +170,9 @@ class Pages:
         if node is None:
             raise ValueError(f"the manifest has no operation {operation!r}")
         page = Page(node, self.root, mode)
+        previous = self.pages.get(key)
+        if previous is not None and previous.node.id == node.id and previous.mode == page.mode:
+            page.file, page.edit_file, page.overrides = previous.file, previous.edit_file, previous.overrides
         self.pages[key] = page
         if values:
             known = {model.field_id(field) for field in model.form_fields(node)}
@@ -143,6 +183,19 @@ class Pages:
 
     def click(self, key: str, action: str, field: str, value: Any) -> dict[str, Any]:
         page = self.pages[key]
+        if page.edit_file and page.file is not None:
+            allowed = file_settings.fields_for(page.form)
+            if field not in allowed:
+                raise ValueError(f"{field!r} belongs to the whole batch")
+            form = page.current_form(allowed)
+            form.click(action, field, value)
+            file_settings.keep_batch_values(page.form, form, allowed)
+            patch = file_settings.differences(page.form, form, allowed)
+            if patch:
+                page.overrides[page.file] = patch
+            else:
+                page.overrides.pop(page.file, None)
+            return self.state(key)
         page.form.click(action, field, value)
         if action == "lut":
             # A LUT chosen is the chosen and the most recent one of the list (config\gui_lut_cache.json), as the window had it.
@@ -151,6 +204,8 @@ class Pages:
             update_lut_cache(page.root, str(page.form.values.get(field) or value))
         # What the window shows is what would run: the form drawn after every control, as a run fills it.
         page.form.draw()
+        if field == "input_formats":
+            page.files = None
         if field in SHARED:
             for other_key, other in self.pages.items():
                 if other_key != key and other.form.field(field):
@@ -160,11 +215,15 @@ class Pages:
 
     def reset(self, key: str) -> dict[str, Any]:
         page = self.pages[key]
+        if page.edit_file:
+            page.overrides.pop(page.file, None)
+            return self.state(key)
         shared = {name: page.form.values[name] for name in SHARED if name in page.form.values}
         page.form = page.fresh()
         for name, value in shared.items():
             page.form.click(model.action_of(page.form.field(name)), name, value)
         page.form.draw()
+        page.files = None
         return self.state(key)
 
     def folders(self, source: str, target: str) -> dict[str, Any]:
@@ -173,10 +232,44 @@ class Pages:
             if value:
                 os.environ[name] = value
         for page in self.pages.values():
+            if source and page.form.source != Path(source):
+                page.files = None
+                page.file = None
+                page.edit_file = False
             page.form.source = Path(source) if source else page.form.source
             page.form.target = Path(target) if target else page.form.target
             page.form.draw()
         return {"folders": {"source": source, "target": target}}
+
+    def file_scope(self, key: str, action: str, step: int) -> dict[str, Any]:
+        page = self.pages[key]
+        if not file_settings.fields_for(page.form):
+            raise ValueError("This page does not have individual file settings")
+        page.scope()
+        files = page.files or []
+        if action == "step" and files:
+            page.file = files[(files.index(page.file) + step) % len(files)]
+        elif action in {"common", "individual"}:
+            page.edit_file = action == "individual" and page.file is not None
+        elif action == "clear":
+            page.overrides.pop(page.file, None)
+        return self.state(key)
+
+    def batch(self, key: str) -> dict[str, Any]:
+        page = self.pages[key]
+        page.refresh_files()
+        values = {model.field_id(field): page.form.actual(model.field_id(field)) for field in model.form_fields(page.node)}
+        overrides = {file_settings.relative_name(page.form.source, file): page.overrides[file]
+                     for file in page.files or [] if page.overrides.get(file)}
+        return {"batch": {"values": values, "file_params": overrides, "refusal": page.form.refusal(self.language)}}
+
+    def file_probe(self, key: str) -> dict[str, Any]:
+        from system_core.services.media_service import batch_file_probe
+
+        page = self.pages[key]
+        if page.file is None:
+            return {"file_probe": {"ok": False}}
+        return {"file_probe": batch_file_probe(page.root, page.file)}
 
     def take(self, key: str) -> dict[str, Any]:
         """The take a trim page points at: what the window needs to draw its rows and to show it in the player.
@@ -237,7 +330,7 @@ class Pages:
             self.language = model.safe_language(str(request.get("language")))
         if do == "open":
             return self.open(key, str(request.get("operation") or ""), request.get("mode"), request.get("values"))
-        if key not in self.pages and do in {"click", "reset", "state", "take", "probe", "lut_pin", "lut_add"}:
+        if key not in self.pages and do in {"click", "reset", "state", "file_scope", "batch", "file_probe", "take", "probe", "lut_pin", "lut_add"}:
             raise ValueError(f"no page {key!r} is open")
         if do == "click":
             return self.click(key, str(request.get("action") or ""), str(request.get("field") or ""), request.get("value"))
@@ -245,6 +338,12 @@ class Pages:
             return self.reset(key)
         if do == "state":
             return self.state(key)
+        if do == "file_scope":
+            return self.file_scope(key, str(request.get("action") or ""), int(request.get("step") or 0))
+        if do == "batch":
+            return self.batch(key)
+        if do == "file_probe":
+            return self.file_probe(key)
         if do == "folders":
             return self.folders(str(request.get("source") or ""), str(request.get("target") or ""))
         if do == "take":

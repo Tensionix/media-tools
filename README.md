@@ -8,15 +8,14 @@
   <a href="https://github.com/Tensionix/media-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/media-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.4.1** · 2026-12-13 · 90.7 MB
+**Version 3.4.1** · 2026-12-13 · 582.4 MB
 
-- [Direct download](https://dl.audion.dev/media-tools/3.4.1/Audion_Media_Tools_v3.4.1.zip) — unmetered, no rate limits
+- [Direct download](https://audion.dev/get/media-tools/3.4.1/Audion_Media_Tools_v3.4.1_Full.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/media-tools) — every version and how to install
-- [GitHub release](https://github.com/Tensionix/media-tools/releases/tag/v3.4.1)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 2ad26ca16c95f46f0021f6273bdab2134b7acebcc6756f3d72764e1f81e45efe`
+`SHA-256: 2daf08011c2955e32a815255332d4b32aa54f47497100846e4ab9261a3ed5b4d`
 
 ---
 
@@ -42,6 +41,7 @@ An **Audion** tool, published by [Tensionix](https://github.com/Tensionix).
   - [Seventeen FFmpeg quirks — all compensated](#seventeen-ffmpeg-quirks--all-compensated)
 - [Principles](#principles)
 - [What Is Inside](#what-is-inside)
+- [Working with an agent](#working-with-an-agent)
 - [Next](#next)
 - [Technical Reference](#technical-reference)
   - [Running](#running)
@@ -312,6 +312,10 @@ The ribbon of the window, each section with its modes:
 DETAILS tells what the files of the Source are (ffprobe). SERVICE holds the checks
 and the installers: inventory, self-test, profile check, hardware capabilities,
 the preset test matrix, installing 7-Zip, FFmpeg, yt-dlp and mpv.
+
+## Working with an agent
+
+Ask the agent for the action tree. Enter a file, folder or link. Choose an input type, then an example or individual actions. Each step receives the previous result. Check the order and settings before starting the chain.
 
 ## Next
 

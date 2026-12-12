@@ -108,6 +108,33 @@ def test_a_form_is_remembered_and_the_machine_is_one(stand: Path, manifest) -> N
     assert reset["presets"]["storage_profile"] != "hevc10_crf14" and reset["values"]["encode_backend"] == "cuda"
 
 
+def test_file_scope_keeps_individual_values_and_restores_common_settings(tmp_path: Path, stand: Path, manifest) -> None:
+    source = tmp_path / "media"
+    source.mkdir()
+    for name in ("a.mov", "b.mov"):
+        (source / name).touch()
+    pages = form_pages.Pages(stand, manifest)
+    key = "package/video_audio"
+    mode = {"field": "remux_stream_mode", "value": "video_audio"}
+    pages.open(key, "remux_run", mode, None)
+    pages.pages[key].form.source = source
+    pages.pages[key].files = None
+    pages.file_scope(key, "individual", 0)
+    pages.click(key, "choose", "remux_orientation", "cw90")
+    next_file = pages.file_scope(key, "step", 1)
+    assert next_file["file_scope"]["name"] == "b.mov"
+    assert next_file["values"]["remux_orientation"] == "none"
+    pages.click(key, "remux", "remux_target_format", "mkv")
+    first = pages.file_scope(key, "step", -1)
+    assert first["values"]["remux_orientation"] == "cw90" and first["common"]["remux_orientation"] == "none"
+    assert first["file_scope"]["assigned"] == 2
+    assert pages.batch(key)["batch"]["file_params"] == {
+        "a.mov": {"remux_orientation": "cw90"}, "b.mov": {"remux_target_format": "mkv"},
+    }
+    cleared = pages.file_scope(key, "clear", 0)
+    assert cleared["values"]["remux_orientation"] == "none" and cleared["file_scope"]["assigned"] == 1
+
+
 def test_a_choice_that_is_off_is_told(stand: Path, manifest) -> None:
     pages = form_pages.Pages(stand, manifest)
     pages.open("audio/extract", "audio_run", {"field": "audio_workflow", "value": "extract"}, None)

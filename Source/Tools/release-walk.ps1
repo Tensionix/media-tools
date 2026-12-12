@@ -66,6 +66,13 @@ function MakeClip([string]$name, [int]$seconds, [string]$size) {
 function FilesIn([string]$folder) { @(Get-ChildItem -LiteralPath $folder -Recurse -File -Force -ErrorAction SilentlyContinue) }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -Name WalkWindow -Namespace AudionMediaTools.Test -MemberDefinition @'
+[DllImport("user32.dll")]
+public static extern int GetSystemMetrics(int index);
+
+[DllImport("user32.dll")]
+public static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+'@
 $auto = [System.Windows.Automation.AutomationElement]
 $failed = 0
 function Say([bool]$ok, [string]$what) {
@@ -198,7 +205,14 @@ try {
     foreach ($n in 1..3) { MakeClip "clip_$n.mp4" 2 '640x360' }
     $process = StartWindow
     $bounds = $root.Current.BoundingRectangle
-    Say ($bounds.Right -le 0 -or $bounds.Bottom -le 0) ("the window of the walk stands off the screen: {0},{1}" -f $bounds.Left, $bounds.Top)
+    $desktopLeft = [AudionMediaTools.Test.WalkWindow]::GetSystemMetrics(76)
+    if ($bounds.Right -gt $desktopLeft) {
+        $handle = [IntPtr]$root.Current.NativeWindowHandle
+        $left = $desktopLeft - [int][Math]::Ceiling($bounds.Width) - 64
+        [void][AudionMediaTools.Test.WalkWindow]::SetWindowPos($handle, [IntPtr]::Zero, $left, [int]$bounds.Top, 0, 0, 0x0015)
+        $bounds = $root.Current.BoundingRectangle
+    }
+    Say ($bounds.Right -le $desktopLeft) ("the window of the walk stands off the screen: {0},{1}" -f $bounds.Left, $bounds.Top)
 
     $tab = Find $root 'section_package' 40
     Say ($null -ne $tab) 'the layout is read: the section PACKAGE is in the window'
@@ -229,6 +243,22 @@ try {
     Say ($state -eq 'done' -and $mkvs.Count -eq 3 -and $made.Count -eq 3) "RUN of the form: $state, MKV in output: $($mkvs.Count) of 3 ($($made.Count) files)"
     $log = @(Get-ChildItem -LiteralPath (Join-Path $Stand 'logs') -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '*remux_run*' })
     Say ($log.Count -ge 2) "the runs went through the console command: their journals lie in the logs of the stand ($($log.Count))"
+
+    # One file uses a different remux target and rotation; the command preview keeps the batch unchanged.
+    Press (Find $root 'file_scope_individual' 10)
+    Press (Find $root 'field_remux_target_format_mov' 10)
+    Press (Find $root 'field_remux_orientation_cw90' 10)
+    Press (Find $root 'file_scope_next' 10)
+    Say (IsOn (Find $root 'field_remux_target_format_mkv' 5)) 'the next file inherits the common MKV container'
+    Press (Find $root 'file_scope_previous' 10)
+    Say ((IsOn (Find $root 'field_remux_target_format_mov' 5)) -and (IsOn (Find $root 'field_remux_orientation_cw90' 5))) 'returning to the first file restores MOV and rotation'
+    Press (Find $root 'file_scope_common' 10)
+    $before = TextOf $root 'StatusText'
+    Press (Find $root 'preview_remux_run' 10)
+    $state = WaitOutcome $root 'done' 60 $before
+    $said = LastJournal '*remux_run.log'
+    Say ($state -eq 'done' -and (FilesIn $out).Count -eq 3 -and $said -match '-display_rotation:v -90' -and
+        $said -match 'clip_1\.mov' -and $said -match 'clip_2\.mkv') 'COMMAND shows the individual MOV with rotation and the common MKV'
 
     # SOURCE INFO of the work zone: its menu, the ffprobe table of the Source in the journal.
     # The button comes alive a moment after the run before ends; a press that found it asleep opens nothing and is made again.

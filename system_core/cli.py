@@ -482,6 +482,18 @@ def command_run(args: argparse.Namespace) -> int:
         # The field of the operation's own, and no other: a field the operation has not would stand in its parameters.
         parameters.update({name: True for name in own or {"dry_run"}})
 
+    file_groups = None
+    if getattr(args, "file_params", ""):
+        from system_core.core.file_settings import read_groups
+
+        file_params = Path(own_file(args.file_params))
+        if args.result and Path(args.result).resolve() == file_params.resolve():
+            return usage_error("the result and the file settings must use different paths")
+        try:
+            file_groups = read_groups(file_params, form, parameters, language)
+        except (OSError, ValueError) as error:
+            return usage_error(str(error))
+
     ensure_project_dirs(paths)
     # Where the services have always been run from: the program folder.
     os.chdir(paths.root)
@@ -503,7 +515,8 @@ def command_run(args: argparse.Namespace) -> int:
     began = time.monotonic()
     run_paths = replace(paths, input=source, output=target)
     result = execute_operation(run_paths, operation, tell, progress.share,
-                               (lambda: cancel_file.exists()) if cancel_file is not None else None)
+                               (lambda: cancel_file.exists()) if cancel_file is not None else None,
+                               file_groups=file_groups)
     # A service ends its engine when asked to stop and reports the run as failed: with the signal there and no
     # success, that is a stop. A success is a success whatever lies there.
     stopped = bool(not result.ok and (result.data.get("cancelled") is True
@@ -655,6 +668,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--target", default="", help="A folder; `output` of the program when not named")
     run.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
     run.add_argument("--params", default="", help="A JSON file \"field name: value\"")
+    run.add_argument("--file-params", default="", help="A JSON file of source-relative paths and changed fields")
     run.add_argument("--result", default="", help="A file the outcome is written to")
     run.add_argument("--cancel-file", default="", help="A file whose appearance stops the operation")
     run.add_argument("--dry-run", action="store_true", help="Say the commands the operation would run, run none")

@@ -4,6 +4,8 @@
 
 **Contents**
 
+- [3.4.1 — 13 December 2026](#341--13-december-2026)
+- [3.4.0 — 10 December 2026](#340--10-december-2026)
 - [3.3.0 — 4 December 2026](#330--4-december-2026)
 - [3.2.2 — 29 October 2026](#322--29-october-2026)
 - [3.2.1 — 23 October 2026](#321--23-october-2026)
@@ -11,6 +13,15 @@
 - [3.1.1 — 21 October 2026](#311--21-october-2026)
 - [3.1.0 — 18 October 2026](#310--18-october-2026)
 - [3.0.0 — 15 October 2026](#300--15-october-2026)
+
+## 3.4.1 — 13 December 2026
+
+- The chat form now shows a short guide and examples for the input type. Reopen the guide without losing the chain. The theme follows the chat.
+
+## 3.4.0 — 10 December 2026
+
+- Set individual values in Audio, Package, Encode, Frame Rate and Color. Open the selected file's container and stream details from its file selector.
+- Pass source-relative file settings with `media_cli.cmd run --file-params`.
 
 ## 3.3.0 — 4 December 2026
 

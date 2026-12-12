@@ -98,9 +98,9 @@ Method: bundled_archive
 url: https://github.com/cyanreg/libcraw
 
 Component: Deno
-Version/profile: 2.9.8
+Version/profile: 2.9.9
 Method: upstream_pin
-version: 2.9.8
+version: 2.9.9
 url: https://github.com/denoland/deno/releases
 winget_id: DenoLand.Deno
 
@@ -226,9 +226,9 @@ version: 3.0.0
 url: https://github.com/PowerShell/MMI
 
 Component: Microsoft.NETCore.App.Runtime.win-x64
-Version/profile: 10.0.15
+Version/profile: 10.0.16
 Method: upstream_pin
-version: 10.0.15
+version: 10.0.16
 url: https://github.com/dotnet/dotnet
 
 Component: Microsoft.PowerShell.Commands.Diagnostics
@@ -322,11 +322,11 @@ version: 7.6.7
 url: https://github.com/PowerShell/PowerShell
 
 Component: mpv
-Version/profile: mpv v0.42.0-248-g97f1d5071
+Version/profile: mpv v0.42.0-269-gafd386480
 Method: bundled_archive
-version: mpv v0.42.0-248-g97f1d5071
-url: https://codeload.github.com/mpv-player/mpv/tar.gz/97f1d5071
-path: Tools\mpv-97f1d5071-source.tar.gz
+version: mpv v0.42.0-269-gafd386480
+url: https://codeload.github.com/mpv-player/mpv/tar.gz/afd386480
+path: Tools\mpv-afd386480-source.tar.gz
 
 Component: Newtonsoft.Json
 Version/profile: 13.0.4

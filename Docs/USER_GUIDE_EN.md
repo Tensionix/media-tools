@@ -81,6 +81,12 @@ Target\<operation>\<preset>\<as in the Source>\<file name>.<ext>
 `input\Day1\clip.mov` and `input\Day2\clip.mov` do not collapse into one flat
 folder and fight over a name.
 
+On pages with a file selector above the form, `For all files` edits the batch
+defaults and `This file` edits the selected file. The arrows move through
+the Source. File details show the container, rotation and audio tracks.
+Individual settings stay with their files during the session. `Run` processes
+all matching files in the Source.
+
 ## Cutting: the Player and Its Keys
 
 Cut points are found in the mpv player — `Open in the player` in the CUT section —

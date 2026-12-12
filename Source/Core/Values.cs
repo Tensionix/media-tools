@@ -37,6 +37,9 @@ public sealed class Values
     public string Refusal { get; private set; } = "";
     /// <summary>Of a colour operation: where its gamma before the LUT takes 18% gray (operation_model.gamma_preview); null - none.</summary>
     public JsonElement? Gamma { get; private set; }
+    public JsonElement? FileScope { get; private set; }
+    JsonElement? _common;
+    public bool EditingFile => FileScope is { } scope && scope.GetProperty("individual").GetBoolean();
     /// <summary>The values a person would type: the line of the journal, `--set name=value`.</summary>
     public Dictionary<string, string> Typed { get; private set; } = new();
 
@@ -44,6 +47,7 @@ public sealed class Values
     public event Action<string>? Changed;
     /// <summary>What is in sight changed - a field came or went, a choice was switched off or on: the form is built again.</summary>
     public event Action? Reshaped;
+    public event Action? FileScopeChanged;
     /// <summary>The server did not answer: why, in the words of the window.</summary>
     public event Action<string>? Failed;
 
@@ -121,8 +125,12 @@ public sealed class Values
         (_values, _shown, Blocks, _choices, _presets) = (values, shown, blocks, choices, presets);
         Refusal = state.TryGetProperty("refusal", out var refusal) ? refusal.GetString() ?? "" : "";
         Gamma = state.TryGetProperty("gamma", out var gamma) && gamma.ValueKind == JsonValueKind.Object ? gamma.Clone() : null;
+        var previousScope = FileScope?.GetRawText();
+        FileScope = state.TryGetProperty("file_scope", out var scope) ? scope.Clone() : null;
+        _common = state.TryGetProperty("common", out var common) ? common.Clone() : null;
         Typed = typed;
         if (initial) return true;
+        if (FileScope?.GetRawText() != previousScope) FileScopeChanged?.Invoke();
         if (reshaped) { Reshaped?.Invoke(); return true; }
         foreach (var id in moved) Changed?.Invoke(id);
         if (presetMoved) foreach (var id in presets.Keys) Changed?.Invoke(id);
@@ -260,7 +268,11 @@ public sealed class Values
     {
         var kept = new JsonObject();
         foreach (var (id, _) in Typed)
-            if (id != Page.ModeField && _values.TryGetValue(id, out var value)) kept[id] = JsonNode.Parse(value.GetRawText());
+        {
+            if (id == Page.ModeField) continue;
+            var value = _common is { } common && common.TryGetProperty(id, out var saved) ? saved : Raw(id);
+            if (value.ValueKind != JsonValueKind.Undefined) kept[id] = JsonNode.Parse(value.GetRawText());
+        }
         return kept;
     }
 }

@@ -530,7 +530,8 @@ def run_preflight(context: Any) -> dict[str, Any]:
             checks.append(_issue("ERROR", "input", f"The source does not exist: {source}"))
         else:
             extensions = _media_extensions_for(service_name, params)
-            files = _media_files(source, extensions)
+            selection = getattr(context, "source_selection", None)
+            files = list(selection) if selection is not None else _media_files(source, extensions)
             source_files = files
             planned = min(1, len(files)) if _as_bool(params.get("limit_first_file")) else len(files)
             report["input_files"] = len(files)
