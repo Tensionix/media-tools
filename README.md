@@ -8,15 +8,15 @@
   <a href="https://github.com/Tensionix/media-tools/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/media-tools?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 3.4.1** · 2026-12-13 · 582.4 MB
+**Version 3.4.1** · 2026-12-13 · 90.7 MB
 
-- [Direct download](https://dl.audion.dev/media-tools/3.4.1/Audion_Media_Tools_v3.4.1_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/media-tools/3.4.1/Audion_Media_Tools_v3.4.1.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/media-tools) — every version and how to install
 - [GitHub release](https://github.com/Tensionix/media-tools/releases/tag/v3.4.1)
 
 <p align="center"><img src="Docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: 2daf08011c2955e32a815255332d4b32aa54f47497100846e4ab9261a3ed5b4d`
+`SHA-256: 2ad26ca16c95f46f0021f6273bdab2134b7acebcc6756f3d72764e1f81e45efe`
 
 ---
 
